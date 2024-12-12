@@ -1,0 +1,58 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
+ */
+package ohos_app_cangjie_entry.pages
+
+import ohos.state_macro_manage.*
+
+
+@Entry
+@Component
+class BannerSampleNoFades {
+  var swiperController: SwiperController = SwiperController()
+  var model: BannerModel =  BannerModel(this.swiperController)
+  @State
+  var index: Int32 = 0
+  @State
+  var count: Int32 = 4
+  protected override func aboutToAppear(): Unit {
+    this.model.setFades(false)
+  }
+  func build() {
+    Flex(FlexParams (direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center) ) {
+      Swiper(this.swiperController) {
+        Image(@r(app.media.p1))
+          .objectFit(ImageFit.Cover)
+          .width(100.percent)
+          .height(440.lpx)
+
+        Image(@r(app.media.p2))
+          .objectFit(ImageFit.Cover)
+          .width(100.percent)
+          .height(440.lpx)
+
+        Image(@r(app.media.p3))
+          .objectFit(ImageFit.Cover)
+          .width(100.percent)
+          .height(440.lpx)
+
+        Image(@r(app.media.p4))
+          .objectFit(ImageFit.Cover)
+          .width(100.percent)
+          .height(440.lpx)
+      }
+      .loop(true)
+      .indicator(false)
+      .onTouch({event: TouchEvent =>
+        this.model.notifyTouch(event, this.index)
+      })
+      .onChange({index: Int32 =>
+        this.index = index
+      })
+
+      BannerIndicator(count: this.count, flingIndex: this.index, model: this.model )
+    }
+    .width(100.percent)
+    .height(100.percent)
+  }
+}

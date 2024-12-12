@@ -4,34 +4,67 @@
 
 package ohos_app_cangjie_entry
 
-internal import ohos.base.LengthProp
-internal import ohos.component.Column
-internal import ohos.component.Row
-internal import ohos.component.Button
-internal import ohos.component.Text
-internal import ohos.component.CustomView
-internal import ohos.component.CJEntry
-internal import ohos.component.loadNativeView
-internal import ohos.state_manage.SubscriberManager
-internal import ohos.state_manage.ObservedProperty
-internal import ohos.state_manage.LocalStorage
-import ohos.state_macro_manage.Entry
-import ohos.state_macro_manage.Component
-import ohos.state_macro_manage.State
-import ohos.state_macro_manage.r
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
+import ohos.state_macro_manage.*
+import ohos.router.*
+import ohos.hilog.Hilog
+
+struct RouterType {
+    var title: String = ""
+    var page: String = ""
+    public RouterType(title: String, page: String) {
+        this.page = page
+        this.title = title
+    }
+}
+
 
 @Entry
 @Component
 class EntryView {
-    @State
-    var message: String = "Hello Cangjie"
+    var sample: Array<RouterType> = [
+         RouterType("BannerIndicator Test", "BannerTestList")
+  ]
+
     func build() {
-        Row {
-            Column {
-                Button(message).onClick {
-                    evt => AppLog.info("Hello Cangjie")
-                }.fontSize(40).height(80)
-            }.width(100.percent)
-        }.height(100.percent)
+        Stack(Alignment.TopStart){
+            Column() {
+                Text("CircleIndicator 示例")
+                .fontSize(15)
+                .width(100.percent)
+                .textAlign(TextAlign.Center)
+                .fontColor(Color.WHITE)
+                .height(50)
+                .backgroundColor(Color(0x666060)).margin(bottom: 10)
+
+                List( space: 20, initialIndex: 0 ) {
+                    ForEach(this.sample, itemGeneratorFunc: {item: RouterType, _:Int64 =>
+                        ListItem() {
+                            Text("${item.title}")
+                            .width(100.percent).height(50).fontSize(16)
+                            .textAlign(TextAlign.Center).borderRadius(10).backgroundColor(0xFFFFFF)
+                             .onClick({ _ =>
+                                Router.push(url: item.page)
+                            })
+                         }
+                    })
+                }.id("list")
+                .listDirection(Axis.Vertical)
+                .scrollBar(BarState.Off)
+                .divider(strokeWidth: 2.px, color: Color(0xFFFFFF), startMargin: 10.px, endMargin: 10.px) // 每行之间的分界线
+                .edgeEffect(EdgeEffect.Spring)
+                .onScrollIndex({firstIndex: Int32, lastIndex: Int32 =>
+                        BaseLog.info("first" + firstIndex.toString())
+                        BaseLog.info("last" + lastIndex.toString())
+                      })
+                .width(90.percent)
+                }
+            .width(100.percent)
+            .height(100.percent)
+            .backgroundColor(0xDCDCDC)
+            .padding(top: 5.px )
+        }
     }
 }

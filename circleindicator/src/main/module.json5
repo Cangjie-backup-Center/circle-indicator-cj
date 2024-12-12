@@ -1,0 +1,9 @@
+{
+  "module": {
+    "name": "circleindicator",
+    "type": "har",
+    "deviceTypes": [
+      "default"
+    ]
+  }
+}

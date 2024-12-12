@@ -1,0 +1,26 @@
+/*
+ * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
+ */
+package circleindicator.components
+
+internal import ohos.base.*
+internal import ohos.component.*
+internal import ohos.state_manage.*
+
+internal import circleindicator.models.*
+internal import std.math.*
+internal import std.sync.{Timer}
+internal import std.time.*
+internal import ohos.hilog.Hilog
+
+extend Float64 {
+    static func sign(x: Float64): Int32 {
+        if (x > 0.0) {
+            return 1
+        } else if (x < 0.0) {
+            return -1
+        } else {
+            0
+        }
+    }
+}
