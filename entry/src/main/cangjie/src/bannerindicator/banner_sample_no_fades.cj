@@ -1,24 +1,27 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-package ohos_app_cangjie_entry.pages
+package ohos_app_cangjie_entry.bannerindicator
 
-import ohos.state_macro_manage.*
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.State
+import ohos.state_macro_manage.r
+
 
 @Entry
 @Component
-class BannerSampleAutoPlay {
-    var swiperController: SwiperController = SwiperController()
-    var model: BannerModel =  BannerModel(this.swiperController)
-    @State
-    var index: Int32 = 0
-    @State
-    var count: Int32 = 4
-    protected override func aboutToAppear(): Unit {
-        this.model.startAutoPlay()
-        this.model.setAutoPlayTime(1000)
-    }
-    func build() {
+class BannerSampleNoFades {
+  var swiperController: SwiperController = SwiperController()
+  var model: BannerModel =  BannerModel(this.swiperController)
+  @State
+  var index: Int32 = 0
+  @State
+  var count: Int32 = 4
+  protected override func aboutToAppear(): Unit {
+    this.model.setFades(false)
+  }
+  func build() {
     Flex(FlexParams (direction: FlexDirection.Column, alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center) ) {
       Swiper(this.swiperController) {
         Image(@r(app.media.p1))
@@ -54,5 +57,5 @@ class BannerSampleAutoPlay {
     }
     .width(100.percent)
     .height(100.percent)
-    }
+  }
 }

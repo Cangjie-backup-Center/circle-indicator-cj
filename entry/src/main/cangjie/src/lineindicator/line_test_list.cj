@@ -1,29 +1,18 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-package ohos_app_cangjie_entry.pages
+package ohos_app_cangjie_entry.lineindicator
 
-import ohos.state_macro_manage.*
-
-
-struct RouterType {
-    var title: String = ""
-    var page: String = ""
-    public RouterType(title: String, page: String) {
-        this.page = page
-        this.title = title
-    }
-}
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
 
 @Entry
 @Component
-class BannerTestList {
+public class LineTestList {
     var sample: Array<RouterType> = [
-         RouterType("Default Test", "BannerSampleDefault"),
-         RouterType("No Fades Test", "BannerSampleNoFades"),
-         RouterType("Styled Test", "BannerSampleStyled"),
-         RouterType("Auto Play Test", "BannerSampleAutoPlay"),
-         RouterType("Dynamic Test", "BannerSampleDynamic")
+        RouterType("Default Test", "LineIndicatorDefault"),
+        RouterType("Custom Test", "LineIndicatorCustom")
+
   ]
 
     func build() {
