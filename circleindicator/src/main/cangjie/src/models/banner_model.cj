@@ -3,8 +3,6 @@
  */
 package circleindicator.models
 
-import ohos.state_macro_manage.*
-
 public class BannerModel {
     private static let DEFAULT_HEIGHT: Float64 = 8.0
 

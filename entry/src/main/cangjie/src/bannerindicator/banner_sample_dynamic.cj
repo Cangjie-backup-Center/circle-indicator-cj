@@ -1,9 +1,12 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-package ohos_app_cangjie_entry.pages
+package ohos_app_cangjie_entry.bannerindicator
 
-import ohos.state_macro_manage.*
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+import ohos.state_macro_manage.State
+import ohos.state_macro_manage.r
 
 let iconArrs: Array<CJResource> = [@r(app.media.p1), @r(app.media.p2), @r(app.media.p3), @r(app.media.p4)];
 

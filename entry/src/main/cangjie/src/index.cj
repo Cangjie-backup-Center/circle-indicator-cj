@@ -7,25 +7,21 @@ package ohos_app_cangjie_entry
 internal import ohos.base.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
-import ohos.state_macro_manage.*
-import ohos.router.*
-import ohos.hilog.Hilog
-
-struct RouterType {
-    var title: String = ""
-    var page: String = ""
-    public RouterType(title: String, page: String) {
-        this.page = page
-        this.title = title
-    }
-}
+import ohos.state_macro_manage.Entry
+import ohos.state_macro_manage.Component
+internal import ohos.router.Router
+internal import ohos.hilog.Hilog
+internal import ohos_app_cangjie_entry.lineindicator.*
+internal import ohos_app_cangjie_entry.utils.*
+internal import ohos_app_cangjie_entry.bannerindicator.*
 
 
 @Entry
 @Component
 class EntryView {
     var sample: Array<RouterType> = [
-         RouterType("BannerIndicator Test", "BannerTestList")
+         RouterType("BannerIndicator Test", "BannerTestList"),
+         RouterType("LineIndicator Test", "LineTestList")
   ]
 
     func build() {
