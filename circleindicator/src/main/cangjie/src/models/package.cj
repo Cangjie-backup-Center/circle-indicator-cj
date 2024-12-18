@@ -16,6 +16,8 @@ internal import ohos.display.getDefaultDisplaySync
 internal import ohos.display.Display
 internal import std.collection.ArrayList
 
+internal import ohos.base.CJResource
+
 
 extend<T> Option<T> {
     operator func ()(): T {
