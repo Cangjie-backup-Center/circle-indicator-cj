@@ -21,7 +21,8 @@ internal import ohos_app_cangjie_entry.bannerindicator.*
 class EntryView {
     var sample: Array<RouterType> = [
          RouterType("BannerIndicator Test", "BannerTestList"),
-         RouterType("LineIndicator Test", "LineTestList")
+         RouterType("LineIndicator Test", "LineTestList"),
+         RouterType("BadgeFixTabsIndicator Test", "BadgeFixTabsList")
   ]
 
     func build() {

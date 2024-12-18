@@ -1,7 +1,7 @@
 /*
  * Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
  */
-package circleindicator.components
+package circleindicator.indicators
 
 internal import ohos.base.*
 internal import ohos.component.*
@@ -22,5 +22,11 @@ extend Float64 {
         } else {
             0
         }
+    }
+}
+
+extend<T> Option<T> {
+    operator func ()(): T {
+        this.getOrThrow()
     }
 }

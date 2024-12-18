@@ -14,6 +14,7 @@ internal import ohos.component.px2vp
 internal import ohos.hilog.Hilog
 internal import ohos.display.getDefaultDisplaySync
 internal import ohos.display.Display
+internal import std.collection.ArrayList
 
 
 extend<T> Option<T> {

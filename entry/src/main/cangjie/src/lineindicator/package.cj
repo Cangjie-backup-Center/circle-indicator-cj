@@ -9,6 +9,6 @@ internal import ohos.state_manage.*
 internal import ohos.router.Router
 internal import cj_res_entry.app
 
-internal import circleindicator.components.LineIndicator
+internal import circleindicator.indicators.LineIndicator
 internal import circleindicator.models.LineModel
 internal import ohos_app_cangjie_entry.utils.*
