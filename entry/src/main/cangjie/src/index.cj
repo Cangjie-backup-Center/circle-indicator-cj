@@ -22,7 +22,8 @@ class EntryView {
     var sample: Array<RouterType> = [
          RouterType("BannerIndicator Test", "BannerTestList"),
          RouterType("LineIndicator Test", "LineTestList"),
-         RouterType("BadgeFixTabsIndicator Test", "BadgeFixTabsList")
+         RouterType("BadgeFixTabsIndicator Test", "BadgeFixTabsList"),
+         RouterType("BottomTabsIndicator Test", "BottomTabsTestList")
   ]
 
     func build() {

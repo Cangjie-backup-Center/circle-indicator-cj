@@ -9,9 +9,13 @@ internal import ohos.state_manage.*
 
 internal import circleindicator.models.*
 internal import std.math.*
+internal import std.collection.ArrayList
 internal import std.sync.{Timer}
 internal import std.time.*
 internal import ohos.hilog.Hilog
+internal import std.format.Formatter
+internal import std.convert.Parsable
+internal import circleindicator.utils.ColorGradient
 
 extend Float64 {
     static func sign(x: Float64): Int32 {
