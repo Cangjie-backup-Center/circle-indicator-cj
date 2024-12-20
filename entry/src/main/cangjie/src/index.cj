@@ -23,7 +23,8 @@ class EntryView {
          RouterType("BannerIndicator Test", "BannerTestList"),
          RouterType("LineIndicator Test", "LineTestList"),
          RouterType("BadgeFixTabsIndicator Test", "BadgeFixTabsList"),
-         RouterType("BottomTabsIndicator Test", "BottomTabsTestList")
+         RouterType("BottomTabsIndicator Test", "BottomTabsTestList"),
+         RouterType("CircleIndicator Test", "CircleTestList")
   ]
 
     func build() {
