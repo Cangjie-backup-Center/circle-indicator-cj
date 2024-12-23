@@ -79,7 +79,7 @@ public class CircleModel {
     var changeListener: ?(index: Int64) -> Unit = None
     //--------------------------------------------------------
 
-    public  func setController(controller: ?TabsController): CircleModel {
+    public func setController(controller: ?TabsController): CircleModel {
         this.tabsController = controller
         try {
             let displayClass: Display = getDefaultDisplaySync()
