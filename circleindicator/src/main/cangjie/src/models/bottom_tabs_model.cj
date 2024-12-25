@@ -44,7 +44,7 @@ public class BottomTabsModel {
     private var iconsScale = true
 
     //--------------------------------------------------
-    private var tabsController: ?TabsController = None
+    private var tabsController: ?TabsController = Option<TabsController>.None
 
     private var backgroundColor: Color = Color.WHITE
 

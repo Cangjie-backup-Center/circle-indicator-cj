@@ -51,7 +51,7 @@ public class BadgeFixTabsModel {
     private var clickListener: (itemIndex: Int64) -> Unit = {itemIndex: Int64 => }
 
     //--------------------------------------------------
-    private var tabsController: ?TabsController = None
+    private var tabsController: ?TabsController = Option<TabsController>.None
 
     private var backgroundColor: Color = Color.WHITE
 

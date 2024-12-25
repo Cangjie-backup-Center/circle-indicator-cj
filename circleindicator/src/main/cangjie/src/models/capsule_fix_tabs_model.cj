@@ -46,7 +46,7 @@ public class CapsuleFixTabsModel {
 
     //--------------------------------------------------
     @Publish
-    var tabsController: ?TabsController = None
+    var tabsController: ?TabsController = Option<TabsController>.None
     @Publish
     var onPageTouch: (event: TouchEvent, currentIndicator: Int64) -> Unit = {
         event: TouchEvent, currentIndicator: Int64 =>
@@ -54,7 +54,7 @@ public class CapsuleFixTabsModel {
 
     // 事件回调
     @Publish
-    var changeListener: ?(index: Int64) -> Unit = None
+    var changeListener: ?(index: Int64) -> Unit = Option<(index: Int64) -> Unit>.None
     //--------------------------------------------------------
 
     public func setController(controller: ?TabsController): CapsuleFixTabsModel {
