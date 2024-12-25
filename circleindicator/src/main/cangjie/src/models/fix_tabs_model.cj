@@ -42,7 +42,7 @@ public class FixTabsModel {
     @Publish
     private var bgImageText: String = DEFAULT_BG_IMAGE_TEXT
     @Publish
-    private var bgImage: ?CJResource = None
+    private var bgImage: ?CJResource = Option<CJResource>.None
     @Publish
     private var clickCallback: (index: Int64) -> Unit = {index: Int64 =>}
     @Publish
@@ -54,7 +54,7 @@ public class FixTabsModel {
 
     //--------------------------------------------------
     @Publish
-    private var tabsController: ?TabsController = None
+    private var tabsController: ?TabsController = Option<TabsController>.None
     @Publish
     private var backgroundColor: Color = Color.WHITE
 

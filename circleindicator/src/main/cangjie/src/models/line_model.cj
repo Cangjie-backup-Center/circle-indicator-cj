@@ -24,7 +24,7 @@ public class LineModel {
 
     private var tabHeight: Float64 = DEFAULT_LINE_HEIGHT
 
-    private var tabsController: ?TabsController = None
+    private var tabsController: ?TabsController = Option<TabsController>.None
 
     private var color: Color = Color(0x78bbda)
 
