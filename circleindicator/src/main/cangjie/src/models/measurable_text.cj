@@ -14,9 +14,13 @@ public class MeasurableText {
     @Prop
     @Watch[onTextChange]
     var text: String
+
+    func onTextChange() {
+        this.scroller.scrollTo(xOffset: 360.0, yOffset: 0.0)
+    }
     private var measured: Bool = false
     @State
-    var textWidth: Float64 = 0.0
+    var textWidth: Float64 = 50.0
     @State
     var textHeight: Float64 = 0.0
 
@@ -24,49 +28,58 @@ public class MeasurableText {
         Stack() {
             Scroll(this.scroller) {
                 Row() {
-                    Flex(FlexParams()).width(100.percent).height(100.percent)
                     Stack() {
-                        Text(this.text).fontSize(this.model.getFontSize()).fontWeight(this.model.getFontWeight()).
-                            fontColor(this.model.getTextColor()).fontFamily(this.model.getFontFamily()).opacity(
-                            this.model.getCenterOffset())
-                        Text(this.text).fontSize(this.model.getFontSize()).fontWeight(this.model.getFontWeight()).
-                            fontColor(this.model.getSelectedColor()).fontFamily(this.model.getFontFamily()).opacity(
-                            1.0 - this.model.getCenterOffset())
+//                        Text(this.text)
+//                        .fontSize(this.model.getFontSize())
+//                        .fontWeight(this.model.getFontWeight())
+//                        .fontColor(this.model.getTextColor())
+//                        .fontFamily(this.model.getFontFamily())
+//                        .opacity(this.model.getCenterOffset())
+                        Text(this.text)
+                        .fontSize(this.model.getFontSize())
+                        .fontWeight(this.model.getFontWeight())
+                        .fontColor(this.model.getSelectedColor())
+                        .fontFamily(this.model.getFontFamily())
+                        .opacity(1.0 - this.model.getCenterOffset())
                     }
                 }
-            }.enabled(false).scrollable(ScrollDirection.Horizontal).height(evaluateTextHeight(this.model.getFontSize())).
-                width(this.textWidth).backgroundColor(this.model.getBackgroundColor()).onScroll(
-                {
-                _ => if (!this.measured) {
-                    this.scroller.scrollTo(xOffset: 100.percent, yOffset: 0.percent)
-                }
-            }).onScrollEnd(
-                {
-                => if (this.textWidth != this.scroller.currentOffset().xOffset) {
-                    this.textWidth = this.scroller.currentOffset().xOffset
-                    this.measured = true
-                    this.model.getMeasuredListener()(this.model.key, this.textWidth,
-                        evaluateTextHeight(this.model.getFontSize()))
-                }
-            }).scrollBar(BarState.Off)
+            }
+            .enabled(false)
+            .scrollable(ScrollDirection.Horizontal)
+            .height(evaluateTextHeight(this.model.getFontSize()))
+            .width(this.textWidth)
+//            .onScrollEnd(
+//                {
+//                => if (this.textWidth != this.scroller.currentOffset().xOffset) {
+//                    this.textWidth = this.scroller.currentOffset().xOffset
+//                    this.measured = true
+//                    this.model.getMeasuredListener()(this.model.key, this.textWidth,
+//                        evaluateTextHeight(this.model.getFontSize()))
+//                }
+//            }).scrollBar(BarState.Off)
         }.enabled(false)
     }
 
-    func onTextChange() {
-        this.scroller.scrollTo(xOffset: 360, yOffset: 0, //xOffset设为100%只有第一次有效，之后只能设一个极大坐标来滑到新的终点
-            )
-    }
+
 }
 
+@Observed
 public class MeasurableTextModel {
+    @Publish
     var fontSize: Float64 = 15.0
+    @Publish
     var fontWeight: FontWeight = FontWeight.Normal
-    var textColor: Color = Color(0xff0000)
-    var selectedColor: Color = Color(0xff0000)
-    var backgroundColor: Color = Color.WHITE
+    @Publish
+    var textColor: Color = Color(0xff000000)
+    @Publish
+    var selectedColor: Color = Color(0xff000000)
+    @Publish
     var fontFamily: String = "sans-serif"
+    @Publish
     var centerOffset: Float64 = 0.0
+    @Publish
     var measuredListener: (key: Int64, width: Float64, height: Float64) -> Unit = {key: Int64, width: Float64, height: Float64 =>}
+    @Publish
     var key: Int64 = 0
 
     public func setFontSize(fontSize: Float64): MeasurableTextModel {
@@ -103,15 +116,6 @@ public class MeasurableTextModel {
 
     public func getSelectedColor(): Color {
         return this.selectedColor
-    }
-
-    public func setBackgroundColor(backgroundColor: Color): MeasurableTextModel {
-        this.backgroundColor = backgroundColor
-        return this
-    }
-
-    public func getBackgroundColor(): Color {
-        return this.backgroundColor
     }
 
     public func setFontFamily(fontFamily: String): MeasurableTextModel {

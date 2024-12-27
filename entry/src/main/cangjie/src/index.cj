@@ -11,7 +11,6 @@ import ohos.state_macro_manage.Entry
 import ohos.state_macro_manage.Component
 internal import ohos.router.Router
 internal import ohos.hilog.Hilog
-internal import ohos_app_cangjie_entry.lineindicator.*
 internal import ohos_app_cangjie_entry.utils.*
 internal import ohos_app_cangjie_entry.bannerindicator.*
 
@@ -31,7 +30,8 @@ class EntryView {
          RouterType("IconIndicator Test", "IconList"),
          RouterType("ScrollTabsIndicator Test", "ScrollTabsList"),
          RouterType("SpringScrollTabsIndicator Test", "SpringTabsList"),
-         RouterType("TriangularIndicator Test", "TriangularTabsList")
+         RouterType("TriangularIndicator Test", "TriangularTabsList"),
+         RouterType("TitleIndicator Test", "TitleList")
 
   ]
 
@@ -71,7 +71,7 @@ class EntryView {
             .width(100.percent)
             .height(100.percent)
             .backgroundColor(0xDCDCDC)
-            .padding(top: 5.px )
+            .padding(top: 5.px,bottom: 200.px)
         }
     }
 }
