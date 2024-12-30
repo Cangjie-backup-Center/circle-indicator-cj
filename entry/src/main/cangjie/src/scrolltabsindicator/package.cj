@@ -9,6 +9,7 @@ internal import ohos.state_manage.*
 internal import ohos.router.Router
 internal import cj_res_entry.app
 
+
 internal import circleindicator.indicators.ScrollTabsIndicator
 internal import circleindicator.models.ScrollTabsModel
 internal import circleindicator.models.IconItem

@@ -15,7 +15,7 @@ internal import std.time.*
 internal import ohos.hilog.Hilog
 internal import std.format.Formatter
 internal import std.convert.Parsable
-internal import circleindicator.utils.ColorGradient
+internal import circleindicator.utils.*
 
 extend Float64 {
     static func sign(x: Float64): Int32 {
