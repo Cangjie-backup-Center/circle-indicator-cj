@@ -29,7 +29,8 @@ class EntryView {
          RouterType("FixTabsIndicator Test", "FixTabsList"),
          RouterType("MagicScrollTabsIndicator Test", "MagicScrollTabsList"),
          RouterType("IconIndicator Test", "IconList"),
-         RouterType("ScrollTabsIndicator Test", "ScrollTabsList")
+         RouterType("ScrollTabsIndicator Test", "ScrollTabsList"),
+         RouterType("SpringScrollTabsIndicator Test", "SpringTabsList")
 
   ]
 
