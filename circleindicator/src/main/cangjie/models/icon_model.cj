@@ -118,4 +118,5 @@ public class IconModel {
     public func getMargin(): Float64 {
         return this.margin
     }
+
 }

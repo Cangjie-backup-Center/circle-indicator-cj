@@ -116,7 +116,7 @@ public class CapsuleFixTabsIndicator {
                 ForEach(this.tabs, itemGeneratorFunc: {item: TabInfo, _: Int64 =>
                     Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center )) {
                         Text(item.text)
-                        .fontSize(if(this.itemIndex == item.index) {this.model.getUnselectedTextSize() }else { this.model.getSelectedTextSize()} )
+                        .fontSize(if(this.itemIndex == item.index) {this.model.getSelectedTextSize() }else { this.model.getUnselectedTextSize()} )
                         .fontColor(if(this.itemIndex == item.index) { this.model.getSelectedTextColor()} else {this.model.getUnselectedTextColor() } )
                     }
                     .onClick({ evt =>

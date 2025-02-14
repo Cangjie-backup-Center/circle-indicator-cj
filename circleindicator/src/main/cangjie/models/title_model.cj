@@ -170,7 +170,12 @@ public class TitleModel {
     }
 
     public func setFooterIndicatorPadding(footerIndicatorPadding: Float64): TitleModel {
-        this.footerIndicatorPadding = footerIndicatorPadding
+        if(footerIndicatorPadding > this.height - this.footerLineHeight - this.footerIndicatorHeight) {
+            this.footerIndicatorPadding = this.height - this.footerLineHeight - this.footerIndicatorHeight
+        } else {
+            this.footerIndicatorPadding = footerIndicatorPadding
+        }
+
         return this
     }
 

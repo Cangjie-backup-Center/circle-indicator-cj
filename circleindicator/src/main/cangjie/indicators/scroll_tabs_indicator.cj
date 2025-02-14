@@ -53,6 +53,11 @@ public class ScrollTabsIndicator {
     }
 
     protected override func aboutToAppear(): Unit {
+        if(this.titles.size != 0 && this.model.getIcons().size != 0 && (this.titles.size != this.model.getIcons().size)) {
+            if(this.titles.size > this.model.getIcons().size) {
+                 this.titles = this.titles[0..this.model.getIcons().size]
+            }
+        }
         this.model.setOnPageTouchListener({event: TouchEvent, currentIndex: Int64 =>
             this.onIndicatorTouch(event, currentIndex);
         })

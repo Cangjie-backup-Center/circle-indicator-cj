@@ -134,12 +134,12 @@ public class SpringScrollTabsModel{
     public func setMaxRadiusPercent(maxRadiusPercent: Float64): SpringScrollTabsModel {
         if (maxRadiusPercent > 1.0) {
             this.maxRadiusPercent = 1.0
+        } else if(maxRadiusPercent < 0.0){
+            this.maxRadiusPercent = 0.0
         } else {
-            if (maxRadiusPercent <= 0.0) {
-                throw IllegalArgumentException("You can not set maxRadiusPercent less than 0")
-            }
+            this.maxRadiusPercent = maxRadiusPercent
         }
-        this.maxRadiusPercent = maxRadiusPercent
+
         return this
     }
 
@@ -149,13 +149,13 @@ public class SpringScrollTabsModel{
 
     public func setMinRadiusPercent(minRadiusPercent: Float64): SpringScrollTabsModel {
         if (minRadiusPercent > 1.0) {
-            throw IllegalArgumentException("You can not set maxRadiusPercent more than 1")
+            this.minRadiusPercent = 1.0
+        } else if(minRadiusPercent < 0.0){
+            this.minRadiusPercent = 0.0
         } else {
-            if (minRadiusPercent <= 0.0) {
-                this.maxRadiusPercent = 0.0
-            }
+            this.minRadiusPercent = minRadiusPercent
         }
-        this.minRadiusPercent = minRadiusPercent
+
         return this
     }
 
