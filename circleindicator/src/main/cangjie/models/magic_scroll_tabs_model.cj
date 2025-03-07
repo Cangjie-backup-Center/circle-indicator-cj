@@ -487,7 +487,11 @@ public class MagicScrollTabsModel {
     }
 
     public func setViewWidth(viewWidth: Float64): MagicScrollTabsModel {
-        this.viewWidth = viewWidth
+        if(viewWidth == 0.0) {
+            this.viewWidth = Constants.DEFAULT_VIEW_WIDTH
+        } else {
+            this.viewWidth = viewWidth
+        }
         return this
     }
 
@@ -640,7 +644,7 @@ public class MagicScrollTabsModel {
     }
 
     public func getTextModel(): TextModel {
-        return textModel
+        return this.textModel
     }
 
 

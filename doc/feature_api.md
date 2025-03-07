@@ -2950,7 +2950,7 @@ public class ScrollTabsIndicator {
     @State
     var model: ScrollTabsModel  //指示器数据配置类
     @State
-    var titles: Array<String>   //指示器标题文本数组
+    var titles: Array<String>   //指示器标题文本数组,若数组的长度大于 model.getIcons().size，则默认标题文本数组的长度等于 model.getIcons().size
     @Link
     var itemIndex: Int64       //游标索引
 }
@@ -3155,14 +3155,6 @@ public class SpringScrollTabsModel{
     public func getChangeListener(): ?(index: Int64) -> Unit
 
     /*
-     * 设置指示器的颜色
-     * 
-     * 参数 fillColor -  指示器颜色
-     * 返回值 CircleModel -  指示器数据配置类
-     */
-    public func setFillColor(fillColor: Color): CircleModel
-
-    /*
      * 是否设置点击监听事件
      * 
      * 参数 isClickChange - true:是，false:不设置
@@ -3183,7 +3175,7 @@ public class SpringScrollTabsModel{
      */	 
     public func getViewWidth(): Length
     /*
-     * 设置最大水滴圆角
+     * 设置最大水滴圆角，若 小于 0.0,默认 0.0; 大于 1.0,默认 1.0
      * 
      * 参数 maxRadiusPercent - 最大水滴圆角 
      * 返回值 SpringScrollTabsModel - 指示器数据配置类 
@@ -3196,7 +3188,7 @@ public class SpringScrollTabsModel{
      */	 
     public func getMaxRadiusPercent(): Float64 
     /*
-     * 设置最小水滴圆角
+     * 设置最小水滴圆角,若 小于 0.0,默认 0.0; 大于 1.0,默认 1.0
      * 
      * 参数 minRadiusPercent -  最小圆角
      * 返回值 SpringScrollTabsModel - 指示器数据配置类

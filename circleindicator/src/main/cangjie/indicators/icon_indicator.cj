@@ -27,6 +27,10 @@ public class IconIndicator {
 
     protected override func aboutToAppear(): Unit {
         this.model = this.model.setController(Option<TabsController>.None)
+        let margin: Float64 = (this.model.getWidth() - this.model.getSize() * Float64(this.iconItems.size)) / Float64(this.iconItems.size - 1)
+        if(this.model.getMargin() > margin) {
+            this.model.setMargin(margin)
+        }
         this.model.setOnPageTouchListener({event: TouchEvent, currentIndex: Int64 =>
             this.onIndicatorTouch(event, currentIndex);
         })
@@ -99,8 +103,8 @@ public class IconIndicator {
                     }
                 })
             }.width(
-                this.model.getSize() * Float64(this.iconItems.size) + this.model.getMargin() * Float64(this.iconItems.
-                    size - 1))
+                this.model.getSize() * Float64(this.iconItems.size) + this.model.getMargin() * Float64(this.iconItems.size - 1)
+            )
         }.width(this.model.getWidth()).backgroundColor(this.model.getBackgroundColor()).height(this.model.getHeight())
     }
 }

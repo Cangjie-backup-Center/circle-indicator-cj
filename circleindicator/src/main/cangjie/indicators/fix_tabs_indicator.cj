@@ -136,9 +136,9 @@ public class FixTabsIndicator {
 
             }
             .height(100.percent)
-            .width(360 / this.tabs.size)
+            .width(Int64(this.model.getWidth()) / this.tabs.size)
             .offset(
-                x: if(this.model.isAnimation()){ (360.0 / Float64(this.tabs.size) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0))} else { ((360.0 / Float64(this.tabs.size)) * Float64(this.itemIndex))} ,
+                x: if(this.model.isAnimation()){ (this.model.getWidth() / Float64(this.tabs.size) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0))} else { ((this.model.getWidth() / Float64(this.tabs.size)) * Float64(this.itemIndex))} ,
                 y: 0.0
             )
 
@@ -149,7 +149,7 @@ public class FixTabsIndicator {
                     .fontSize( if(this.itemIndex == item.index) { this.model.getUnselectedTextSize()} else { this.model.getSelectedTextSize()} )
                     .fontColor(if(this.itemIndex == item.index) { this.model.getSelectedTextColor()} else { this.model.getUnselectedTextColor()} )
                 }
-                .width(360.0 / Float64(this.tabs.size))
+                .width(this.model.getWidth() / Float64(this.tabs.size))
                 .height(100.percent)
                 .onClick({evt =>
                     this.itemIndex = item.index

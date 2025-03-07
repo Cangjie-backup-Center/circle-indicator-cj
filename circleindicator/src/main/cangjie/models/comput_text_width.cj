@@ -56,7 +56,10 @@ public class TextModel {
     public func setTextList(textList: Array<String>): TextModel {
         this.textList = textList
         this.index = 0
-        this.setText(this.textList[this.index])
+        if(this.textList.size != 0) {
+            this.setText(this.textList[this.index])
+        }
+
         return this
     }
 
