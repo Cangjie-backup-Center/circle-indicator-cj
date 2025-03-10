@@ -219,8 +219,9 @@ class BannerSampleAutoPlay {
 
 在下述版本验证通过：
 
-    DevEco Studio 5.0.2 Release(5.0.7.200) 
-    Cangjie Support Plugin 5.0.7.100
+    DevEco Studio (5.0.9.100) 
+    Cangjie Support Plugin 5.0.9.100
+    Cangjie Compiler: 0.53.18
 
     1. 仓颉 UI `Cangjie Support Plugin 5.0.3.906 `未支持 `Path()` 和 `Polygon` 组件，所以部分效果未支持；
     2. 三角指示器（triangulaiIndicator）、可滑动tab指示器水滴滑块（SpringScrollTabsIndicator）不支持；
