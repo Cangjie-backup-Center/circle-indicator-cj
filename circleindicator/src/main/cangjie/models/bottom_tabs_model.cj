@@ -19,6 +19,8 @@ public class BottomTabsModel {
 
     private var height: Float64 = DEFAULT_HEIGHT
 
+    private var space: Float64 = 5.0
+
     private var textSelectColor: Color = DEFAULT_SELECT_TEXT_COLOR
 
     private var textNormalColor: Color = DEFAULT_UNSELECT_TEXT_COLOR
@@ -60,7 +62,7 @@ public class BottomTabsModel {
         this.tabsController = tabsController
         try {
             let displayClass: Display = getDefaultDisplaySync()
-            this.width = px2vp(Length(Float64(Float32(displayClass.width) /* / displayClass.densityPixels)*/ ), unitType: LengthType.px)).getOrThrow().value
+            this.width = px2vp(Length(Float64(Float32(displayClass.width) ), unitType: LengthType.px)).getOrThrow().value
         } catch (exception: Exception) {
             Hilog.error(0, "circleIndicator4cj",
                 "Failed to obtain the default display object. Code: ${exception.toString()}")
@@ -69,7 +71,12 @@ public class BottomTabsModel {
 
     //--------------------
     public func setHeight(height: Float64): BottomTabsModel {
-        this.height = height
+        if(height <= 0.0 || height >= 100.0) {
+            this.height = 100.0
+        } else {
+            this.height = height
+        }
+
         return this
     }
 
@@ -78,12 +85,32 @@ public class BottomTabsModel {
     }
 
     public func setWidth(width: Float64): BottomTabsModel {
-        this.width = width
+        let displayClass: Display = getDefaultDisplaySync()
+        if(width <= 0.0 || width > px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value) {
+            this.width = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        } else {
+            this.width = width
+        }
+
         return this
     }
 
     public func getWidth(): Float64 {
         return this.width
+    }
+
+    public func setSpace(space: Float64): BottomTabsModel {
+        if(space < 0.0 || space > 10.0) {
+            this.space = 10.0
+        } else {
+            this.space = space
+        }
+
+        return this
+    }
+
+    public func getSpace(): Float64 {
+        return this.space
     }
 
     public func setBackgroundColor(backgroundColor: Color): BottomTabsModel {
@@ -180,7 +207,12 @@ public class BottomTabsModel {
     }
 
     public func setSelectedTextSize(size: Float64): BottomTabsModel {
-        this.textSelectSize = size
+        if(size <= 0.0 || size >= DEFAULT_SELECT_TEXT_SIZE) {
+            this.textSelectSize = DEFAULT_SELECT_TEXT_SIZE
+        } else {
+            this.textSelectSize = size
+        }
+
         return this
     }
 
@@ -189,7 +221,12 @@ public class BottomTabsModel {
     }
 
     public func setUnselectedTextSize(size: Float64): BottomTabsModel {
-        this.textNormalSize = size
+        if(size <= 0.0 || size >= DEFAULT_UNSELECT_TEXT_SIZE) {
+            this.textNormalSize = DEFAULT_UNSELECT_TEXT_SIZE
+        } else {
+            this.textNormalSize = size
+        }
+
         return this
     }
 
