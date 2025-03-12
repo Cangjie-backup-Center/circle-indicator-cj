@@ -149,7 +149,6 @@ public class BottomTabsIndicator {
         }
 
 
-
         // 处理 icon大小 渐变
 
         let iconSizeOffset = (this.model.getSelectedIconSize() - this.model.getUnselectedIconSize()) * distance
@@ -218,7 +217,7 @@ public class BottomTabsIndicator {
                         } else {
                             Flex(FlexParams(
                                 direction: FlexDirection.Column,
-                                justifyContent: FlexAlign.SpaceBetween,
+                                justifyContent: FlexAlign.Center,
                                 alignItems: ItemAlign.Center
                             )) {
                                 Image(
@@ -245,12 +244,13 @@ public class BottomTabsIndicator {
                                 Text(item.tab().text)
                                 .fontSize(
                                     if(this.model.isIconsScale()) {
-                                        this.model.getUnselectedTextSize()
+                                      if(this.itemIndex == item.index) { this.model.getSelectedTextSize()} else {this.model.getUnselectedTextSize() }
                                     } else {
                                         this.model.getSelectedTextSize()
                                     })
                                 .fontColor(
                                    if(this.itemIndex == item.index) {this.model.getSelectedTextColor()} else { this.model.getUnselectedTextColor()})
+                                .margin(top: this.model.getSpace())
                             }
                             .padding(5)
                         }
@@ -265,6 +265,9 @@ public class BottomTabsIndicator {
                         this.itemIndex = item.index
                         this.model.getTabsController()().changeIndex(Int32(item.index))
                         this.model.getClickListener()(item.index)
+                        if(this.model.getCenterImage().isSome()) {
+                            this.model.getCenterClickListener()()
+                        }
                     })
                 })
             }
