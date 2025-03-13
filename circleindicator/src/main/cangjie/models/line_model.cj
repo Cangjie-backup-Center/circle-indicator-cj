@@ -63,8 +63,19 @@ public class LineModel {
         return this.height
     }
 
+    private func getMaxWidth(): Float64 {
+        let displayClass: Display = getDefaultDisplaySync()
+        let maxWidth: Float64 = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        return maxWidth
+    }
+
     public func setWidth(width: Float64): LineModel {
-        this.width = width
+        if(width <= DEFAULT_WIDTH || width > this.getMaxWidth()) {
+            this.width = this.getMaxWidth()
+        } else {
+            this.width = width
+        }
+
         return this
     }
 
@@ -123,7 +134,12 @@ public class LineModel {
     }
 
     public func setMargin(margin: Float64): LineModel {
-        this.margin = margin
+        if(margin <= 0.0) {
+            this.margin = DEFAULT_MARGIN
+        } else {
+            this.margin = margin
+        }
+
         return this
     }
 
@@ -141,7 +157,12 @@ public class LineModel {
     }
 
     public func setLineWidth(lineWidth: Float64): LineModel {
-        this.tabWidth = lineWidth
+        if(lineWidth <= 0.0 || lineWidth > DEFAULT_LINE_WIDTH) {
+            this.tabWidth = DEFAULT_LINE_WIDTH
+        } else {
+            this.tabWidth = lineWidth
+        }
+
         return this
     }
 

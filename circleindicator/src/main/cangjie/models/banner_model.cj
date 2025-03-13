@@ -122,7 +122,12 @@ public class BannerModel {
     }
 
     public func setAutoPlayTime(autoPlayTime: Int64): BannerModel {
-        this.autoPlayTime = autoPlayTime
+        if(autoPlayTime <= 0) {
+            this.autoPlayTime = DEFAULT_AUTO_PLAY_TIME
+        } else {
+            this.autoPlayTime = autoPlayTime
+        }
+
         return this
     }
 

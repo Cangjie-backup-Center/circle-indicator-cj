@@ -102,7 +102,14 @@ public class CircleModel {
     }
 
     public func setWidth(width: Float64): CircleModel {
-        this.width = width
+        let displayClass: Display = getDefaultDisplaySync()
+        let maxWidth = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        if(width <= 0.0 || width >= maxWidth) {
+            this.width = maxWidth
+        } else {
+            this.width = width
+        }
+
         return this
     }
 
@@ -197,7 +204,15 @@ public class CircleModel {
     }
 
     public func setRadius(radius: Float64): CircleModel {
-        this.radius = radius
+        let maxRadius: Float64 = 20.0
+        if(radius <= 0.0) {
+            this.radius = DEFAULT_RADIUS
+        } else if(radius >= maxRadius) {
+            this.radius = maxRadius
+        }else {
+           this.radius = radius
+        }
+
         return this
     }
 
