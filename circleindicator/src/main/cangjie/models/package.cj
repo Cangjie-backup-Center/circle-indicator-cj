@@ -7,6 +7,10 @@ internal import ohos.base.*
 internal import ohos.component.*
 internal import ohos.state_manage.*
 
+internal import ohos.measure.Size as MeasureSize
+internal import ohos.measure.MeasureOptions
+internal import ohos.measure.Measure
+
 internal import ohos.hilog.Hilog
 internal import ohos.display.getDefaultDisplaySync
 internal import ohos.display.Display

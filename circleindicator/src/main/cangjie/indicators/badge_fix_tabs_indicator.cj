@@ -20,7 +20,7 @@ public class BadgeFixTabsIndicator {
     var isInClick: Bool = false
     var isOnTouch: Bool = false
     
-    @State var badgeType: ObservedArray<BadgeType> = ObservedArray<BadgeType>([])
+    @State var badgeType: Array<BadgeType> = []
 
     @State var newIndex: Int64 = 0
     var timeoutId: Timer = Timer.once(Duration.millisecond, {=>})
@@ -181,7 +181,15 @@ public class BadgeFixTabsIndicator {
     }
 
     protected override func aboutToAppear() : Unit {
-        this.badgeType = ObservedArray(this.model.getBadgeTypes())
+        let displayClass: Display = getDefaultDisplaySync()
+        let displayW = px2vp(Length(Float64(Float32(displayClass.width)), unitType: LengthType.px)).getOrThrow().value
+        if(this.model.getItemWidths().size < this.titles.size) {
+            this.model.setItemWidths(Array<Float64>(this.titles.size, item: displayW / Float64(this.titles.size)) )
+        }
+        if(this.model.getBadgeTypes().size < this.titles.size) {
+            this.model.setBadgeTypes(Array<BadgeType>(this.titles.size, item: BadgeType.NONE))
+        }
+        this.badgeType = this.model.getBadgeTypes()
         this.model.setOnPageTouchListener({event: TouchEvent, currentIndex: Int64 =>
             this.onIndicatorTouch(event, currentIndex);
         })
@@ -200,7 +208,7 @@ public class BadgeFixTabsIndicator {
                     this.indicatorOffset = this.offsets
                 }
             case TouchType.Up =>
-               this.timeoutId = Timer.once(Duration.millisecond * 750, { =>
+               this.timeoutId = Timer.once(Duration.millisecond * 50, { =>
                     this.offsets = 0.0
                     this.reset()
                 })
@@ -262,12 +270,26 @@ public class BadgeFixTabsIndicator {
                                      } )
                         } else if (this.badgeType[index] == BadgeType.COUNT) {
                             Stack(Alignment.Center) {
-                                Circle()
-                                    .width(12)
-                                    .height(12)
+                                if(this.model.getBadgeTexts()[index].size < 2 ) {
+                                    Circle()
+                                    .width(8)
+                                    .height(8)
                                     .fill(Color.RED)
-                                Text("${this.model.getBadgeTexts()[index]}")
-                                    .fontSize(10)
+                                } else {
+                                    Rect()
+                                    .width(this.model.getBadgeTextsWH()[0][index] / 1.5)
+                                    .height(this.model.getBadgeTextsWH()[1][index] / 2.0)
+                                    .radius(this.model.getBadgeTextsWH()[0][index])
+                                    .fill(Color.RED)
+                                }
+
+                                Text(if(this.model.getBadgeTexts()[index].size > 2) {
+                                    "99+"
+                                } else {
+                                   "${this.model.getBadgeTexts()[index]}"
+                                })
+                                    .fontSize(9)
+                                    .fontWeight(FontWeight.Bold)
                                     .fontColor(Color.WHITE)
                             }
                              .offset(
@@ -281,8 +303,7 @@ public class BadgeFixTabsIndicator {
                                  } else {
                                     0.0
                                  } )
-                         } else if(this.badgeType[index] == BadgeType.NONE) {
-                        }
+                         } else if(this.badgeType[index] == BadgeType.NONE) {}
                    }.onClick({ evt =>
                         this.isInClick = true
                         this.newIndex = index
