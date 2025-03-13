@@ -16,7 +16,7 @@ public class BadgeFixTabsModel {
 
     protected var width: Float64 = DEFAULT_WIDTH
 
-    public var mBadgeTypes: Array<BadgeType> =[]
+    public var mBadgeTypes: Array<BadgeType> =[BadgeType.NONE]
 
     private var mBadgeText: Array<String> = []
 
@@ -30,7 +30,7 @@ public class BadgeFixTabsModel {
 
     private var mIndicatorHeight: Float64 = DEFAULT_INDICATOR_HEIGHT
 
-    private var mIndicatorColor: Color = Color.WHITE
+    private var mIndicatorColor: Color = Color.BLUE
 
     private var mIndicatorYOffset: Float64 = 0.0
 
@@ -137,6 +137,21 @@ public class BadgeFixTabsModel {
         return mBadgeText
     }
 
+    public func getBadgeTextsWH(): (Array<Float64>, Array<Float64>) {
+        let size: Int64 = this.getBadgeTexts().size
+        var resultW: Array<Float64> = Array<Float64>(size, item: 0.0)
+        var resultH: Array<Float64> = Array<Float64>(size, item: 0.0)
+        for(i in 0..size) {
+            let context: MeasureOptions = MeasureOptions(textContent: this.getBadgeTexts()[i])
+            var textSize: MeasureSize = Measure.MeasureTextSize(context)
+            resultW[i] = textSize.width / 3.0
+            resultH[i] = textSize.height / 3.0
+        }
+
+        return (resultW, resultH)
+
+    }
+
     public func setBadgeTexts(badgeText: Array<String>): BadgeFixTabsModel {
         this.mBadgeText = badgeText
         return this
@@ -182,7 +197,7 @@ public class BadgeFixTabsModel {
     }
 
     public func getItemWidths(): Array<Float64> {
-        return mItemWidths
+        return this.mItemWidths
     }
 
     public func setItemWidths(itemWidths: Array<Float64>): BadgeFixTabsModel {
@@ -249,7 +264,15 @@ public class BadgeFixTabsModel {
     }
 
     public func setIndicatorYOffset(yOffset: Float64): BadgeFixTabsModel {
-        this.mIndicatorYOffset = yOffset
+        let offset = (this.height - this.mIndicatorHeight) / 2.0
+        if(yOffset <= -offset) {
+            this.mIndicatorYOffset = -offset
+        } else if(yOffset >= offset){
+            this.mIndicatorYOffset = offset
+        } else {
+            this.mIndicatorYOffset = yOffset
+        }
+
         return this
     }
 
