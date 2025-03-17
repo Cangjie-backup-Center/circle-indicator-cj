@@ -90,7 +90,8 @@ public class CircleIndicator {
 
     func build() {
         if (this.model.getOrientation() == Orientation.HORIZONTAL) {
-            Stack(Alignment.Start) {
+            Row() {
+                Stack(Alignment.Start) {
                 if (this.model.isBorderLines() == true) {
                     if (this.model.isRectangle() == false) {
                         Row(this.model.getMargin() ) {
@@ -398,14 +399,16 @@ public class CircleIndicator {
                         }
                     }
                 }
-            }.backgroundColor(this.model.getBackgroundColor()).width(this.model.getWidth())
+            }.backgroundColor(this.model.getBackgroundColor())
+            }.justifyContent(if(this.model.isCentered()){FlexAlign.Center} else {FlexAlign.Start}).width(this.model.getWidth()).backgroundColor(this.model.getBackgroundColor())
+
         } else if (this.model.getOrientation() == Orientation.VERTICAL) {
             Flex(FlexParams(
                 alignItems: if(this.model.isCentered()) {ItemAlign.Center }else { ItemAlign.Start} ,
                 justifyContent: FlexAlign.Center
               )) {
                 Stack( Alignment.Top ) {
-                    Flex() {
+                    Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
                         Column(0) {
                             ForEach(this.arr, itemGeneratorFunc: {item: Int64, _: Int64 =>
                                 Stack(Alignment.Center) {
@@ -421,7 +424,7 @@ public class CircleIndicator {
                             })
                         }
                     }.height(100.percent)
-
++
                     Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
                         Circle()
                           .height(this.model.getRadius() + this.model.getStrokeWidth() / 2.0)

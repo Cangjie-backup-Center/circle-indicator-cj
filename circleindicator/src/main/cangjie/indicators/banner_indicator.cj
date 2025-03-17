@@ -195,39 +195,37 @@ public class BannerIndicator {
 
     func build() {
         Stack(Alignment.TopStart) {
-            if (this.count == 1) {
+            if(this.count != 0) {
                 Rect()
                 .height(100.percent)
-                .width(100.percent)
+                .width(if(this.count == 1) {
+                    100.percent
+                }else if(this.count == 0 || this.count < 0){
+                    0.percent
+                } else {
+                    Length(Float64(100 / this.count),unitType: LengthType.percent)
+                })
                 .fill(this.model.getColor())
                 .opacity(this.indicatorOpacity)
-            } else if (this.count != 0) {
-                if ((Float64(this.flingIndex) + this.indicatorOffset) < 0.0) {
-                    Rect()
-                    .height(100.percent)
-                    .width(Length(Float64(100 / this.count),unitType: LengthType.percent))
-                    .fill(this.model.getColor())
-                    .translateX(((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) + 1.0) * this.model.getWidth())
-                    .opacity(this.indicatorOpacity)
-                } else if ((Float64(this.flingIndex) + this.indicatorOffset) > (Float64(this.count) - 1.0)) {
-                    Rect()
-                    .height(100.percent)
-                    .width(Length(Float64(100 / this.count),unitType: LengthType.percent))
-                    .fill(this.model.getColor())
-                    .translateX(((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) - 1.0) * this.model.getWidth())
-                    .opacity(this.indicatorOpacity)
-                } else {
-                    Rect()
-                    .height(100.percent)
-                    .width(Length(Float64(100 / this.count),unitType: LengthType.percent))
-                    .fill(this.model.getColor())
-                    .translateX(((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count)) * this.model.getWidth())
-                    .opacity(this.indicatorOpacity)
-                }
+                .translateX(
+                    if(this.count == 1 || this.count == 0 || this.count < 0) {
+                        0.0
+                    } else {
+                        if (((Float64(this.flingIndex) + this.indicatorOffset) < 0.0)) {
+                            ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) + 1.0) * this.model.getWidth()
+                        } else if(((Float64(this.flingIndex) + this.indicatorOffset) > (Float64(this.count) - 1.0))) {
+                            ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) - 1.0) * this.model.getWidth()
+                        } else {
+                            ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count)) * this.model.getWidth()
+                        }
+                    }
+                )
+            } else {
+
             }
+
         }
         .width(this.model.getWidth())
         .height(this.model.getHeight())
-        //.backgroundColor(this.model.getBackgroundColor())
     }
 }
