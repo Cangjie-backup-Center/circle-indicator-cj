@@ -60,28 +60,37 @@ public class BannerIndicator {
             })
         }
     }
+    protected override func aboutToDisappear() {
+        this.fadeTimeoutId.cancel()
+        this.playIntervalId.cancel()
+        this.flingTimeoutId.cancel()
+    }
 
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int32) {
+        this.fadeTimeoutId.cancel()
+        this.playIntervalId.cancel()
+        this.flingTimeoutId.cancel()
+
         match (event.eventType) {
             case TouchType.Down =>
-                this.fadeTimeoutId.cancel()
                 this.indicatorOpacity = 1.0
-                this.playIntervalId.cancel()
-                this.flingTimeoutId.cancel()
                 this.startX = (event.changedTouches[0].screenX)
                 this.lastX = this.startX
 
             case TouchType.Move =>
                 this.lastX = (event.changedTouches[0].screenX)
                 this.indicatorOffset = (this.startX - this.lastX) / this.model.getWidth()
-            case _ =>
+            case TouchType.Up =>
                 this.lastX = (event.changedTouches[0].screenX)
+                this.direction = 0
                 if (abs(this.lastX - this.startX) > this.model.getWidth() / 2.0) {
                     if (this.lastX - this.startX < 0.0) {
                         this.direction = 1
                     } else {
                         this.direction = -1
                     }
+                } else {
+                    this.direction = 0
                 }
 
                 this.flingTimeoutId.cancel()
@@ -98,9 +107,12 @@ public class BannerIndicator {
                     })
                 }
 
+             case _ =>()
 
         }
     }
+
+
 
     /**
      * flingIndex: 当前下标
@@ -108,7 +120,8 @@ public class BannerIndicator {
      * this.direction: 动画滑动方向 1: 滑到下一页 -1: 滑到上一页 0: 滑回当前页
      * offsetPerFrame: 每次更新的offset变化值
      */
-    func refreshOffsetForFling(flingIndex: Int32, offset: Float64, directions: Int32, offsetPerFrame: Float64): Unit {
+    func refreshOffsetForFling(flingIndexx: Int32, offset: Float64, directions: Int32, offsetPerFrame: Float64): Unit {
+
         if (directions == 0) {
             if (abs(offset) <= offsetPerFrame) {
                 this.indicatorOffset = 0.0
@@ -116,32 +129,37 @@ public class BannerIndicator {
                 this.indicatorOffset = (abs(offset) - offsetPerFrame) * Float64(Float64.sign(offset))
                 this.flingTimeoutId.cancel()
                 this.flingTimeoutId = Timer.once(Duration.millisecond * FLING_INTERVAL, { =>
-                  this.refreshOffsetForFling(flingIndex, this.indicatorOffset, directions, offsetPerFrame)
+                  this.refreshOffsetForFling(flingIndexx, this.indicatorOffset, directions, offsetPerFrame)
                 })
             }
         } else if (directions == 1) { //显示下一页 说明往左滑动 offset 为正
             if (offset >= 1.0 - offsetPerFrame) {
-                this.flingIndex = Int32(((flingIndex + directions) % this.count + this.count) % this.count)
+                this.flingIndex = Int32(((flingIndexx + directions) % this.count + this.count) % this.count)
                 this.indicatorOffset = 0.0
+
             } else {
                 this.indicatorOffset += offsetPerFrame
                 this.flingTimeoutId.cancel()
                 this.flingTimeoutId = Timer.once(Duration.millisecond * FLING_INTERVAL, { =>
-                  this.refreshOffsetForFling(flingIndex, this.indicatorOffset, directions, offsetPerFrame)
+                  this.refreshOffsetForFling(flingIndexx, this.indicatorOffset, directions, offsetPerFrame)
                 })
             }
+
         } else if (directions == -1) { //显示上一页 说明往右滑动 offset 为负
             if (offset <= -(1.0 - offsetPerFrame)) {
-                this.flingIndex =Int32( ((flingIndex + directions) % this.count + this.count) % this.count)
+                this.flingIndex =Int32( ((flingIndexx + directions) % this.count + this.count) % this.count)
                 this.indicatorOffset = 0.0
+
             } else {
                 this.indicatorOffset -= offsetPerFrame
                 this.flingTimeoutId.cancel()
                 this.flingTimeoutId = Timer.once(Duration.millisecond * FLING_INTERVAL,{ =>
-                  this.refreshOffsetForFling(flingIndex, this.indicatorOffset, directions, offsetPerFrame)
+                  this.refreshOffsetForFling(flingIndexx, this.indicatorOffset, directions, offsetPerFrame)
                 })
             }
+
         }
+
     }
 
     func doFade(): Unit {
@@ -208,16 +226,12 @@ public class BannerIndicator {
                 .fill(this.model.getColor())
                 .opacity(this.indicatorOpacity)
                 .translateX(
-                    if(this.count == 1 || this.count == 0 || this.count < 0) {
-                        0.0
+                    if (((Float64(this.flingIndex) + this.indicatorOffset) < 0.0)) {
+                        ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) + 1.0) * this.model.getWidth()
+                    } else if(((Float64(this.flingIndex) + this.indicatorOffset) > (Float64(this.count) - 1.0))) {
+                        ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) - 1.0) * this.model.getWidth()
                     } else {
-                        if (((Float64(this.flingIndex) + this.indicatorOffset) < 0.0)) {
-                            ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) + 1.0) * this.model.getWidth()
-                        } else if(((Float64(this.flingIndex) + this.indicatorOffset) > (Float64(this.count) - 1.0))) {
-                            ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count) - 1.0) * this.model.getWidth()
-                        } else {
-                            ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count)) * this.model.getWidth()
-                        }
+                        ((Float64(this.flingIndex) + this.indicatorOffset) / Float64(this.count)) * this.model.getWidth()
                     }
                 )
             } else {
