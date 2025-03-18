@@ -47,36 +47,6 @@ public class BadgeFixTabsIndicator {
         }
     }
 
-
-    func comFontColor(index: Int64, itemIndex: Int64): Color {
-        let offset = this.indicatorOffset / this.model.getWidth()
-        let textColor = this.model.getUnselectedTextColor()
-        let selectedTextColor = this.model.getSelectedTextColor()
-        let arr = this.titles
-
-        if (index == itemIndex) {
-          if ((itemIndex > 0 && offset > 0.0) || (itemIndex < arr.size - 1 && offset < 0.0)) {
-            return this.comHalfFontColor(textColor, selectedTextColor, abs(offset))
-          }
-          return selectedTextColor
-        } else if (itemIndex > 0 && index == itemIndex - 1 && offset > 0.0) {
-          return this.comHalfFontColor(textColor, selectedTextColor, 1.0 - abs(offset))
-        } else if (itemIndex < arr.size - 1 && index == itemIndex + 1 && offset < 0.0) {
-          return this.comHalfFontColor(textColor, selectedTextColor, 1.0 - abs(offset))
-        }
-        return textColor
-    }
-
-    func comHalfFontColor(textColor: Color, selectedTextColor: Color, offset: Float64): Color {
-        let mSelectedTextColor = selectedTextColor
-        let mTextColor = textColor
-        var halfFontColor: UInt32 = 0
-        for (i in 0..3) {
-           halfFontColor = (UInt32(floor(Float64(mSelectedTextColor.toUInt32()) * (1.0 - offset) + Float64(mTextColor.toUInt32()) * offset)))
-        }
-        return Color(halfFontColor)
-    }
-
     func comFontSize(index: Int64, itemIndex: Int64): Float64 {
         let offset = this.indicatorOffset / this.model.getWidth()
         let textSize = this.model.getUnselectedTextSize()
@@ -196,22 +166,34 @@ public class BadgeFixTabsIndicator {
     }
 
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int64) {
+        var itemIndex: Int64 = currentIndex
         let startX = this.startX
         this.offsets = 0.0
         match(event.eventType) {
             case TouchType.Down =>
                 this.startX = event.touches[0].x
-                this.newIndex = Int64(currentIndex)
             case TouchType.Move =>
                 this.offsets = event.touches[0].x - startX
                 if ((this.offsets >= 0.0 && currentIndex > 0) || (this.offsets <= 0.0 && Int64(currentIndex) < this.titles.size - 1)) {
                     this.indicatorOffset = this.offsets
                 }
             case TouchType.Up =>
-               this.timeoutId = Timer.once(Duration.millisecond * 50, { =>
-                    this.offsets = 0.0
-                    this.reset()
-                })
+
+                 if (this.indicatorOffset >= this.model.getWidth() / 2.0 && itemIndex > 0) {
+                    itemIndex--
+                }
+                else if (this.indicatorOffset <= -this.model.getWidth() / 2.0 && itemIndex < this.titles.size - 1
+                ) {
+                    itemIndex++
+                }
+                if(let Some(tabsController) <- this.model.getTabsController()) {
+                    tabsController.changeIndex(Int32(itemIndex))
+                }
+
+                this.offsets = 0.0
+                this.indicatorOffset = this.offsets
+                this.itemIndex = itemIndex
+                this.reset()
             case _=>()
         }
 
@@ -249,7 +231,7 @@ public class BadgeFixTabsIndicator {
                             .width(this.model.getItemWidths()[index])
                             .height(this.model.getHeight())
                             .textAlign(TextAlign.Center)
-                            .fontColor(this.comFontColor(index, this.newIndex))
+                            .fontColor(if(index == this.itemIndex) {this.model.getSelectedTextColor() } else { this.model.getUnselectedTextColor()})
                             .fontSize(if(this.model.isChangeTextSize()) {this.comFontSize(index, this.newIndex)} else {this.model.getUnselectedTextSize() })
 
                         if (this.badgeType[index] == BadgeType.DOT) {
