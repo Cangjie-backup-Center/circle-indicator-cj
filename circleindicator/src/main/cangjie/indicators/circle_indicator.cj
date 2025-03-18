@@ -36,7 +36,6 @@ public class CircleIndicator {
     func onIndicatorTouch(event: TouchEvent, index: Int64) {
         var itemIndex: Int64 = index
         if (this.model.getOrientation() == Orientation.HORIZONTAL) {
-            let itemIndex = this.itemIndex
             let startX = this.startX
             match (event.eventType) {
                 case TouchType.Down =>
@@ -48,11 +47,22 @@ public class CircleIndicator {
                         this.indicatorOffset = offsetHORIZONTAL
                     }
                 case TouchType.Up =>
-                    this.upFlag = true;
-                    Timer.once(Duration.millisecond * 1000, { =>
-                        offsetHORIZONTAL = 0.0
-                        this.indicatorOffset = offsetHORIZONTAL
-                    })
+
+                    if (this.indicatorOffset >= this.model.getWidth() / 2.0 && itemIndex > 0) {
+                        itemIndex--
+                    }
+                    else if (this.indicatorOffset <= -this.model.getWidth() / 2.0 && itemIndex < this.count - 1
+                    ) {
+                        itemIndex++
+                    }
+                    if(let Some(tabsController) <- this.model.getTabsController()) {
+                        tabsController.changeIndex(Int32(itemIndex))
+                    }
+
+                    offsetHORIZONTAL = 0.0
+                    this.indicatorOffset = offsetVERTICAL
+                    this.itemIndex = itemIndex
+                
                 case _ => ()
             }
 
@@ -162,9 +172,8 @@ public class CircleIndicator {
                                       .radius(this.model.getRectangleRadius())
                                       .height(this.model.getItemHeight() - this.model.getMargin())
                                       .width(this.model.getItemWidth() + 1.0 + this.model.getMargin())
-                                      //.fill(if((item == this.itemIndex)) {Color(0xeeeeee) } else {this.model.getUnselectedColor() } )
                                       .fill(this.model.getUnselectedColor() )
-                                      .opacity(0.5)
+                                      .opacity(if((item == this.itemIndex +1)){0.0} else { 0.5})
                                   })
                                 }
                         }.height(this.model.getHeight())
@@ -172,176 +181,85 @@ public class CircleIndicator {
                 }
 
                 if(this.model.isRectangle() == false) {
-                    if (this.model.isBackgroundGradient() == true) {
-                        if (this.model.isScale() == true) {
+                    Flex(FlexParams(alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
+                        Circle()
+                          .height(this.model.getRadius())
+                          .width(this.model.getRadius())
+                          .opacity(if(this.model.isBackgroundGradient() == true) {
+                                1.0 - (this.indicatorOffset / 950.0)
+                          } else {
+                                1.0
+                          } )
+                          .fill(this.model.getFillColor())
+                          .scale(
+                            x: if(this.model.isScale() == true) {
+                                if(this.indicatorOffset / 950.0 < 0.0) {Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)}else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
+                            } else {
+                                1.0
+                            }  ,
+                            y: if(this.model.isScale() == true) {
+                                if(this.indicatorOffset / 950.0 < 0.0) {Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5) } else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
+                            } else {
+                                1.0
+                            }
+                          )
 
-                            Flex(FlexParams(alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Circle()
-                                  .height(this.model.getRadius())
-                                  .width(this.model.getRadius())
-                                  .opacity(1.0 - (this.indicatorOffset / 950.0))
-                                  .fill(this.model.getFillColor())
-                                  .scale(
-                                    x: if(this.indicatorOffset / 950.0 < 0.0) {Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)}else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)} ,
-                                    y: if(this.indicatorOffset / 950.0 < 0.0) {Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5) } else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
-                                  )
-
-                              }
-                            .height(this.model.getRadius())
-                            .width(this.model.getRadius())
-                            .offset(
-                                x: if(this.model.isSnap()) {Float64 (((this.model.getRadius() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + 0.5)}else { Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * Float64(this.itemIndex)) + 0.5)} ,
-                                y: 0.0 )
-                        } else {//设置了背景没有设置缩放
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Circle()
-                                  .height(this.model.getRadius())
-                                  .width(this.model.getRadius())
-                                  .opacity(1.0 - (this.indicatorOffset / 950.0))
-                                  .fill(this.model.getFillColor())
-
-                              }
-                            .height(this.model.getRadius())
-                            .width(this.model.getRadius())
-                            .offset(
-                                x:if(this.model.isSnap()) { Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + 0.5)} else { Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * Float64(this.itemIndex)) + 0.5)} ,
-                                y: 0.0 )
-
-                        }
-                    } else {//没有设置背景，设置了缩放
-                        if (this.model.isScale() == true) {
-
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Circle()
-                                  .height(this.model.getRadius())
-                                  .width(this.model.getRadius())
-                                  .fill(this.model.getFillColor())
-                                  .scale(
-                                    x: if(this.indicatorOffset / 950.0 < 0.0 ) { Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)}else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)} ,
-                                    y: if(this.indicatorOffset / 950.0 < 0.0){ Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)}else { Float32((10.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
-                                  )
-
-                              }
-                            .height(this.model.getRadius())
-                            .width(this.model.getRadius())
-                            .offset(
-                                x: if(this.model.isSnap()) {Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + 0.5) } else { Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * Float64(this.itemIndex)) + 0.5)},
-                                y: 0.0 )
-
-                        } else {// 没有设置背景，没有设置缩放
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Circle()
-                                  .height(this.model.getRadius())
-                                  .width(this.model.getRadius())
-                                  .fill(this.model.getFillColor())
-
-                              }
-                            .height(this.model.getRadius())
-                            .width(this.model.getRadius())
-                            .offset(
-                                x: if(this.model.isSnap()){ Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - (this.indicatorOffset) / 1080.0)) + 0.5)} else { Float64(((this.model.getRadius() + this.model.getMargin() + 1.0) * Float64(this.itemIndex)) + 0.5)} ,
-                                y: 0.0)
-
-                        }
-
-                    }
-
+                      }
+                    .height(this.model.getRadius())
+                    .width(this.model.getRadius())
+                    .offset(
+                        x: (this.model.getRadius() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (if(!this.model.isSnap()) { 0.0 }  else { -this.indicatorOffset / this.model.getWidth() * (this.model.getRadius() + this.model.getMargin()) }),
+                        y: 0.0 )
                 } else {// 矩形
+                    if(this.model.isRotate() != true) {
+                        Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
+                        Rect()
+                          .radius(this.model.getRectangleRadius())
+                          .height(this.model.getItemHeight() - this.model.getMargin())
+                          .width(this.model.getItemWidth() + this.model.getMargin())
+                          .opacity(if(this.model.isBackgroundGradient() == true) {
+                            1.0 - (this.indicatorOffset / 950.0)
+                          } else {
+                            1.0
+                          })
+                          .fill(this.model.getFillColor())
+                          .scale(
+                            x: if(this.model.isScale() == true) {
+                                if(this.indicatorOffset / 950.0 < 0.0) { Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)} else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
+                            } else {
+                                1.0
+                            } ,
+                            y: if(this.model.isScale() == true) {
+                               if(this.indicatorOffset / 950.0 < 0.0) {Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)} else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
+                            } else {
+                                1.0
+                            }
+                          )
+                      }
+                    .height(this.model.getItemHeight() - this.model.getMargin())
+                    .width(this.model.getItemWidth() + this.model.getMargin())
+                    .offset(
+                        x:  if(this.model.isSnap()) {Float64((((this.model.getItemWidth() + this.model.getMargin()) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex)))) } else {Float64(((this.model.getItemWidth() + this.model.getMargin()) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))) } ,
+                        y: 0.0 )
 
-                    if (this.model.isBackgroundGradient() == true) { //设置了背景透明
-                        if (this.model.isScale() == true) { //设置了背景，设置了缩放,不设置旋转
+                    } else {
+                         Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
+                            Rect()
+                              .radius(this.model.getRectangleRadius())
+                              .height(this.model.getItemHeight() - this.model.getMargin())
+                              .width(this.model.getItemWidth() + this.model.getMargin())
+                              .fill(this.model.getFillColor())
+                              .opacity(if((this.itemIndex == 0)){1.0} else { 0.0})
+                          }
+                        .height(this.model.getItemHeight() - this.model.getMargin())
+                        .width(this.model.getItemWidth() + this.model.getMargin())
+                        .offset(
+                            x:  if(this.model.isSnap()) {Float64((((this.model.getItemWidth() + this.model.getMargin()) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex)))) } else {Float64(((this.model.getItemWidth() + this.model.getMargin()) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))) } ,
+                            y: 0.0 )
 
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Rect()
-                                  .radius(this.model.getRectangleRadius())
-                                  .height(this.model.getItemHeight() - this.model.getMargin())
-                                  .width(this.model.getItemWidth() + this.model.getMargin())
-                                  .opacity(1.0 - (this.indicatorOffset / 950.0))
-                                  .fill(this.model.getFillColor())
-                                  .scale(
-                                    x: if(this.indicatorOffset / 950.0 < 0.0) { Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)} else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)} ,
-                                    y: if(this.indicatorOffset / 950.0 < 0.0) {Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)} else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)}
-                                  )
-                              }
-                            .height(this.model.getItemHeight() - 1.0)
-                            .width(this.model.getItemWidth() - 8.0)
-                            .offset(
-                                x: if(this.model.isSnap()) {Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex)))) } else {Float64(((this.model.getItemWidth() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))) } ,
-                                y: 0.0 )
-
-                        } else {// 设置了背景，未设置缩放
-
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Rect()
-                                  .radius(this.model.getRectangleRadius())
-                                  .height(this.model.getItemHeight() - this.model.getMargin() + 2.0)
-                                  .width(this.model.getItemWidth() + this.model.getMargin() + 2.0)
-                                  .opacity(1.0 - (this.indicatorOffset / 950.0))
-                                  .fill(this.model.getFillColor())
-                              }
-                            .height(this.model.getItemHeight() - 1.0)
-                            .width(this.model.getItemWidth() - 8.0)
-                            .offset(
-                                x: if(this.model.isSnap()) { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex))))} else { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))))},
-                                y: 0.0 )
-
-                        }
-                    } else { //未设置背景透明
-                        if (this.model.isScale() == true) { // 未设置背景透明，设置了缩放
-
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Rect()
-                                  .radius(this.model.getRectangleRadius())
-                                  .height(this.model.getItemHeight() - this.model.getMargin())
-                                  .width(this.model.getItemWidth() + this.model.getMargin())
-                                  .fill(this.model.getFillColor())
-                                  .scale(
-                                    x: if(this.indicatorOffset / 950.0 < 0.0) { Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)}else { Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5)} ,
-                                    y: if(this.indicatorOffset / 950.0 < 0.0) { Float32((1.0 - (-(this.indicatorOffset / 950.0))) + 0.5)}else {Float32((1.0 - ((this.indicatorOffset / 950.0))) + 0.5) }
-                                  )
-                              }
-                            .height(this.model.getItemHeight() - 1.0)
-                            .width(this.model.getItemWidth() - 8.0)
-                            .offset(
-                                x: if(this.model.isSnap()) { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex))))}else { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))))},
-                                y: 0.0 )
-
-//                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-//                                Rect()
-//                                  .radius(this.model.getRectangleRadius())
-//                                  .height(this.model.getItemHeight() - this.model.getMargin())
-//                                  .width(this.model.getItemWidth() + this.model.getMargin())
-//                                  .fill(if(this.indicatorOffset >= 0.0) { Color.WHITE}else {if(this.indicatorOffset > 0.6) {(this.model.getFillColor()) } else { Color.BLACK}})
-//                                  .scale( x: Float32((-(this.indicatorOffset / 950.0)) + 0.5), y: Float32((-(this.indicatorOffset / 950.0)) + 0.5) )
-//                              }
-//                            .height(this.model.getItemHeight() - 1.0)
-//                            .width(this.model.getItemWidth() - 8.0)
-//                            .offset(
-//                                x: if(this.model.isSnap()) {Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * (Float64(this.itemIndex) + 1.0)))) }else { Float64(((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) + 1.0)) + (this.model.getMargin() * (Float64(this.itemIndex) + 1.0)))},
-//                                y: 0.0 )
-                        } else if(this.model.isRotate() == true) { //未设置背景透明,未设置缩放//只有这里能设置旋转
-//                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-//                                Rect().radius(this.model.getRectangleRadius())
-//                                  .height(this.model.getItemHeight() - this.model.getMargin())
-//                                  .width(this.model.getItemWidth() + this.model.getMargin())
-//                                  .fill(if(this.indicatorOffset <= 0.0) { Color.BLACK} else { if(this.indicatorOffset < -0.6) { (this.model.getFillColor())} else { Color.BLACK}})
-//                              }
-//                            .height(this.model.getItemHeight() - 1.0)
-//                            .width(this.model.getItemWidth() - 8.0)
-//                            .offset(
-//                                x: if(this.model.isSnap()) {Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * (Float64(this.itemIndex) - 1.0)))) }else {Float64(((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - 10.0) + (this.model.getMargin() * (Float64(this.itemIndex) - 1.0)))) },
-//                                y: 0.0 )
-
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center )) {
-
+                        Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center )) {
                                 ForEach(this.arr, itemGeneratorFunc: {item: Int64, _: Int64 =>
-                                    //if (item == this.itemIndex) {
-                                      if (this.itemIndex == 0) {
-                                        Rect().radius(this.model.getRectangleRadius())
-                                          .height(this.model.getItemHeight() - this.model.getMargin())
-                                          .width(this.model.getItemWidth() + this.model.getMargin())
-                                          .fill(this.model.getFillColor())
-                                      } else {
+                                    if (item == this.itemIndex) {
                                         Flex() {
                                           Rect().radius(this.model.getRectangleRadius())
                                             .height(this.model.getItemHeight() - this.model.getMargin())
@@ -369,35 +287,20 @@ public class CircleIndicator {
                                             this.scaleValue = 1.0
                                           })
                                         })
-                                      }
-                                   // }
+//                                      }
+                                    }
                                   })
 
                               }
-                            .height(this.model.getItemHeight() - 1.0)
-                            .width(this.model.getItemWidth() - 8.0)
-                             .offset(
-                                x: if(this.model.isSnap()) { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex))))} else { ((this.model.getItemWidth() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))},
-                                y: 0.0
-                              )
-
-                        } else {
-
-                            Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
-                                Rect()
-                                .radius(this.model.getRectangleRadius())
-                                  .height(this.model.getItemHeight() - this.model.getMargin())
-                                  .width(this.model.getItemWidth() + this.model.getMargin())
-                                  .fill(this.model.getFillColor())
-                              }
-                            .height(this.model.getItemHeight() - 1.0)
-                            .width(this.model.getItemWidth() - 8.0)
+                            .height(this.model.getItemHeight() - this.model.getMargin())
+                            .width(this.model.getItemWidth() + this.model.getMargin())
                             .offset(
-                                x: if(this.model.isSnap()) { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex))))} else { Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))))} ,
+                                x:  if(this.model.isSnap()) {Float64((((this.model.getItemWidth() + this.model.getMargin() + 1.0) * (Float64(this.itemIndex) - this.indicatorOffset / 1080.0)) + (this.model.getMargin() * Float64(this.itemIndex)))) } else {Float64(((this.model.getItemWidth() + this.model.getMargin() + 1.0) * Float64(this.itemIndex) + (this.model.getMargin() * Float64(this.itemIndex)))) } ,
                                 y: 0.0 )
-
-                        }
                     }
+
+
+
                 }
             }.backgroundColor(this.model.getBackgroundColor())
             }.justifyContent(if(this.model.isCentered()){FlexAlign.Center} else {FlexAlign.Start}).width(this.model.getWidth()).backgroundColor(this.model.getBackgroundColor())
@@ -424,7 +327,7 @@ public class CircleIndicator {
                             })
                         }
                     }.height(100.percent)
-+
+
                     Flex(FlexParams( alignItems: ItemAlign.Center, justifyContent: FlexAlign.Center)) {
                         Circle()
                           .height(this.model.getRadius() + this.model.getStrokeWidth() / 2.0)
