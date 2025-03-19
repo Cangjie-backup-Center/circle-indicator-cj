@@ -30,15 +30,6 @@ public class SpringScrollTabsIndicator {
         let index = this.lastIndex
         this.indicatorOffset = -(this.scrollExtra(index) - this.scrollExtra(itemIdx)) * 3.25
 
-        let intervalID = Timer.repeat(Duration.millisecond * 15,Duration.millisecond * 15,{ =>
-            this.indicatorOffset += (this.scrollExtra(index) - this.scrollExtra(itemIdx))* 3.25 / 10.0
-
-        })
-        Timer.once(Duration.millisecond * 150, {=>
-             this.indicatorOffset = 0.0
-             intervalID.cancel()
-        })
-
         this.lastIndex = itemIdx
         if (this.model.getChangeListener().isSome()) {
             this.model.getChangeListener()()(this.itemIndex)
@@ -81,21 +72,21 @@ public class SpringScrollTabsIndicator {
     }
 
     func comBelzierCircle(itemIdx: Int64, isLeft: Bool) {
-            let radiusOffset = abs(this.model.getMaxRadiusPercent() - this.model.getMinRadiusPercent())
-            if (itemIdx > 0 && this.indicatorOffset > 0.0) {
-                if (isLeft) {
-                    return ((this.indicatorOffset / this.model.getViewWidth().value) * radiusOffset) * this.model.getHeight() + this.model.getMinRadiusPercent() * this.model.getHeight()
-                } else {
-                    return this.model.getMaxRadiusPercent() * this.model.getHeight() - (this.indicatorOffset / this.model.getViewWidth().value * radiusOffset) * this.model.getHeight() //圆角系数   2
-                }
-            } else if (itemIdx < (this.titles.size - 1) && this.indicatorOffset < 0.0) {
-                if (isLeft) {
-                    return this.model.getMaxRadiusPercent() * this.model.getHeight() - (-this.indicatorOffset / this.model.getViewWidth().value * radiusOffset) * this.model.getHeight() //圆角系数   2
-                } else {
-                    return ((-this.indicatorOffset / this.model.getViewWidth().value) * radiusOffset) * this.model.getHeight() + this.model.getMinRadiusPercent() * this.model.getHeight()
-                }
+        let radiusOffset = abs(this.model.getMaxRadiusPercent() - this.model.getMinRadiusPercent())
+        if (itemIdx > 0 && this.indicatorOffset > 0.0) {
+            if (isLeft) {
+                return ((this.indicatorOffset / this.model.getViewWidth().value) * radiusOffset) * this.model.getHeight() + this.model.getMinRadiusPercent() * this.model.getHeight()
+            } else {
+                return this.model.getMaxRadiusPercent() * this.model.getHeight() - (this.indicatorOffset / this.model.getViewWidth().value * radiusOffset) * this.model.getHeight() //圆角系数   2
             }
-            return this.model.getMaxRadiusPercent() * this.model.getHeight()
+        } else if (itemIdx < (this.titles.size - 1) && this.indicatorOffset < 0.0) {
+            if (isLeft) {
+                return this.model.getMaxRadiusPercent() * this.model.getHeight() - (-this.indicatorOffset / this.model.getViewWidth().value * radiusOffset) * this.model.getHeight() //圆角系数   2
+            } else {
+                return ((-this.indicatorOffset / this.model.getViewWidth().value) * radiusOffset) * this.model.getHeight() + this.model.getMinRadiusPercent() * this.model.getHeight()
+            }
+        }
+        return this.model.getMaxRadiusPercent() * this.model.getHeight()
     }
 
     func comFontColor(index: Int64, itemIdx: Int64): Color {
@@ -130,10 +121,10 @@ public class SpringScrollTabsIndicator {
                 this.startX = event.touches[0].x
             case TouchType.Move =>
                 this.offset = event.touches[0].x - startX
-                Hilog.error(0,"","7--${this.offset}---${itemIdx}---${(this.titles.size - 1)}")
                 if ((this.offset >= 0.0 && itemIdx > 0) || (this.offset <= 0.0 && itemIdx < (this.titles.size - 1))) {
                     this.indicatorOffset = this.offset
-                    Hilog.error(0,"","6----${this.indicatorOffset}")
+                } else {
+                    this.indicatorOffset = 0.0
                 }
 
                 this.scroller.scrollTo(
@@ -141,10 +132,20 @@ public class SpringScrollTabsIndicator {
                     yOffset: 0.0
                 )
             case TouchType.Up =>
-                Timer.once(Duration.millisecond * 750, { =>
-                    this.offset = 0.0
-                    this.indicatorOffset = this.offset
-                })
+                if (this.indicatorOffset >= this.model.getWidth() / 2.0 && itemIndex > 0) {
+                    itemIndex--
+                }
+                else if (this.indicatorOffset <= -this.model.getWidth() / 2.0 && itemIndex < this.titles.size - 1
+                ) {
+                    itemIndex++
+                }
+                if(let Some(tabsController) <- this.model.getTabsController()) {
+                    tabsController.changeIndex(Int32(itemIndex))
+                }
+
+                this.itemIndex = itemIndex
+                this.offset = 0.0
+                this.indicatorOffset = this.offset
 
             case _=>()
         }
@@ -230,6 +231,6 @@ public class SpringScrollTabsIndicator {
             .width(100.percent)
             .height(100.percent)
             .backgroundColor(this.model.getBackgroundColor())
-        }.height(this.model.getHeight()).width(this.model.getWidth())
+        }.height(this.model.getHeight()).width(this.model.getWidth() - this.model.getSelectedTextSize() * 3.0 )
     }
 }
