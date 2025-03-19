@@ -30,6 +30,7 @@ public class TriangularIndicator {
     func build() {
         Stack(Alignment.Top) {
             Rect(width: this.model.getWidth(), height: this.model.getLineHeight()).fill(this.model.getLineColor())
+            Rect()
 //      Polygon()
 //        .points(if(this.model.getReverse()) {
 //             [[(this.model.getWidth()) / (this.count * 2) - this.model.getTriangleWidth() / 2, this.model.getLineHeight() - this.mYOffset],
@@ -41,17 +42,20 @@ public class TriangularIndicator {
 //              [(this.model.getWidth()) / (this.count * 2) + this.model.getTriangleWidth() / 2, -this.mYOffset]]
 //        }
 //         )
-//        .offset(
-//           x: if(this.model.mStartInterpolator.isSome()) {
-//                    this.model.getWidth() / this.count * (this.itemIndex - this.model.mStartInterpolator.interpolate(abs(this.indicatorOffset / this.model.getWidth())) * sign(this.indicatorOffset))
-//               } else {
-//                  this.model.getWidth() / this.count * (this.itemIndex - this.indicatorOffset / this.model.getWidth())
-//               },
-//            y: 0.0
-//        )
-//        .fill(this.model.getLineColor())
-//        .height(this.model.getHeight())
-//        .width(this.model.getWidth())
+        .offset(
+           x:
+                //if(this.model.mStartInterpolator.isSome()) {
+                 //   this.model.getWidth() / this.count * (this.itemIndex - this.model.mStartInterpolator.interpolate(abs(this.indicatorOffset / this.model.getWidth())) * sign(this.indicatorOffset))
+              // } else {
+                  this.model.getWidth() / Float64(this.count) * (Float64(this.itemIndex) - this.indicatorOffset / this.model.getWidth())
+              // }
+                ,
+            y: 0.0
+        )
+        .fill(this.model.getLineColor())
+        .height(30.0)
+        .width(30.0)
+
         }.width(100.percent).height(this.model.getHeight())
         .backgroundColor(this.model.getBackgroundColor())
     }
@@ -71,13 +75,24 @@ public class TriangularIndicator {
             case TouchType.Move =>
                 this.offset = event.touches[0].x - startX
                 if ((this.offset >= 0.0 && currentIndex > 0) || (this.offset <= 0.0 && currentIndex < this.count - 1)) {
-                this.indicatorOffset = offset
+                    this.indicatorOffset = offset
                 }
             case TouchType.Up =>
-                Timer.once(Duration.millisecond * 750, { =>
+                if (this.indicatorOffset >= this.model.getWidth() / 2.0 && itemIndex > 0) {
+                    itemIndex--
+                }
+                else if (this.indicatorOffset <= -this.model.getWidth() / 2.0 && itemIndex < this.count - 1
+                ) {
+                    itemIndex++
+                }
+                if(let Some(tabsController) <- this.model.getTabsController()) {
+                    tabsController.changeIndex(Int32(itemIndex))
+                }
+
                 this.offset = 0.0
-                this.indicatorOffset = offset
-                })
+                this.indicatorOffset = this.offset
+                this.itemIndex = itemIndex
+
             case _=>()
         }
     }
