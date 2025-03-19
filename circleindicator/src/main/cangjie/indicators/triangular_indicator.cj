@@ -28,28 +28,27 @@ public class TriangularIndicator {
     }
 
     func build() {
-        Stack(Alignment.Top) {
+        Stack(Alignment.TopStart) {
             Rect(width: this.model.getWidth(), height: this.model.getLineHeight()).fill(this.model.getLineColor())
             Rect()
-//      Polygon()
-//        .points(if(this.model.getReverse()) {
-//             [[(this.model.getWidth()) / (this.count * 2) - this.model.getTriangleWidth() / 2, this.model.getLineHeight() - this.mYOffset],
-//              [(this.model.getWidth()) / (this.count * 2), this.model.getLineHeight() + this.model.getTriangleHeight() - this.mYOffset],
-//              [(this.model.getWidth()) / (this.count * 2) + this.model.getTriangleWidth() / 2, this.model.getLineHeight() - this.mYOffset]]
-//        }else {
-//               [[(this.model.getWidth()) / (this.count * 2) - this.model.getTriangleWidth() / 2, -this.mYOffset],
-//              [(this.model.getWidth()) / (this.count * 2), -this.model.getTriangleHeight() - this.mYOffset],
-//              [(this.model.getWidth()) / (this.count * 2) + this.model.getTriangleWidth() / 2, -this.mYOffset]]
-//        }
-//         )
+      Polygon()
+        .points(if(this.model.getReverse()) {
+             [[(this.model.getWidth()) / Float64(this.count * 2) - this.model.getTriangleWidth() / 2.0, this.model.getLineHeight() - this.mYOffset],
+              [(this.model.getWidth()) / Float64(this.count * 2), this.model.getLineHeight() + this.model.getTriangleHeight() - this.mYOffset],
+              [(this.model.getWidth()) / Float64(this.count * 2) + this.model.getTriangleWidth() / 2.0, this.model.getLineHeight() - this.mYOffset]]
+        }else {
+               [[(this.model.getWidth()) / Float64(this.count * 2) - this.model.getTriangleWidth() / 2.0, -this.mYOffset],
+              [(this.model.getWidth()) / Float64(this.count * 2), -this.model.getTriangleHeight() - this.mYOffset],
+              [(this.model.getWidth()) / Float64(this.count * 2) + this.model.getTriangleWidth() / 2.0, -this.mYOffset]]
+        }
+         )
         .offset(
            x:
-                //if(this.model.mStartInterpolator.isSome()) {
-                 //   this.model.getWidth() / this.count * (this.itemIndex - this.model.mStartInterpolator.interpolate(abs(this.indicatorOffset / this.model.getWidth())) * sign(this.indicatorOffset))
-              // } else {
+            if(this.model.getInterpolator().isSome()) {
+                    this.model.getWidth() / this.count * (this.itemIndex - this.model.getInterpolator()().interpolate(abs(this.indicatorOffset / this.model.getWidth())) * sign(this.indicatorOffset))
+               } else {
                   this.model.getWidth() / Float64(this.count) * (Float64(this.itemIndex) - this.indicatorOffset / this.model.getWidth())
-              // }
-                ,
+               },
             y: 0.0
         )
         .fill(this.model.getLineColor())

@@ -30,15 +30,6 @@ public class SpringScrollTabsIndicator {
         let index = this.lastIndex
         this.indicatorOffset = -(this.scrollExtra(index) - this.scrollExtra(itemIdx)) * 3.25
 
-//        let intervalID = Timer.repeat(Duration.millisecond * 15,Duration.millisecond * 15,{ =>
-//            this.indicatorOffset += (this.scrollExtra(index) - this.scrollExtra(itemIdx))* 3.25 / 10.0
-//
-//        })
-//        Timer.once(Duration.millisecond * 150, {=>
-//             this.indicatorOffset = 0.0
-//             intervalID.cancel()
-//        })
-
         this.lastIndex = itemIdx
         if (this.model.getChangeListener().isSome()) {
             this.model.getChangeListener()()(this.itemIndex)
@@ -206,14 +197,14 @@ public class SpringScrollTabsIndicator {
 
                     if (this.model.getHeight() != 0.0) {
                         Stack(Alignment.Center) {
-//                             Path().width("100%").height("100%")
-//                            .commands(
-//                               "M" + (this.computeWidth(this.itemIndex) - this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 +
-//                               " L" + (this.computeWidth(this.itemIndex) - this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 - this.comBelzierCircle(this.itemIndex, false) / 2)*3.25 +
-//                               " Q" + (this.computeWidth(this.itemIndex) / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 - this.comBelzierCircle(this.itemIndex, true) / 2)*3.25 +
-//                               " L" + (this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 + this.comBelzierCircle(this.itemIndex, true) / 2)*3.25 +
-//                               " Q" + (this.computeWidth(this.itemIndex) / 2)*3.25 + " " + (this.model.getHeight() / 2)*3.25 + " " + (this.computeWidth(this.itemIndex) - this.model.getHeight() / 2)*3.25 + " " + (this.model.getHeight() / 2 + this.comBelzierCircle(this.itemIndex, false) / 2)*3.25 + " Z")
-//                               .fill(this.model.getSpringColor())
+                             Path().width(100.percent).height(100.percent)
+                            .commands(
+                               "M" + "${(this.computeWidth(this.itemIndex) - this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2.0)*3.25}" +
+                               " L" + "${(this.computeWidth(this.itemIndex) - this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2 - this.comBelzierCircle(this.itemIndex, false) / 2.0)*3.25}" +
+                               " Q" + "${(this.computeWidth(this.itemIndex) / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2.0 - this.comBelzierCircle(this.itemIndex, true) / 2.0)*3.25}" +
+                               " L" + "${(this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 20 + this.comBelzierCircle(this.itemIndex, true) / 2.0)*3.25}" +
+                               " Q" + "${(this.computeWidth(this.itemIndex) / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.computeWidth(this.itemIndex) - this.model.getHeight() / 2.0)*3.25}" + " " + "${(this.model.getHeight() / 2 + this.comBelzierCircle(this.itemIndex, false) / 2.0)*3.25}" + " Z")
+                               .fill(this.model.getSpringColor())
 
                             Circle(
                                 width: this.comBelzierCircle(this.itemIndex, true),
