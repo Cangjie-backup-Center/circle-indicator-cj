@@ -29,6 +29,9 @@ public class SpringScrollTabsIndicator {
         )
         let index = this.lastIndex
         this.indicatorOffset = -(this.scrollExtra(index) - this.scrollExtra(itemIdx)) * 3.25
+        Timer.once(Duration.millisecond * 150, { =>
+            this.indicatorOffset = 0.0
+        })
 
         this.lastIndex = itemIdx
         if (this.model.getChangeListener().isSome()) {
@@ -111,16 +114,16 @@ public class SpringScrollTabsIndicator {
         return this.model.getUnselectTextSize()
     }
 
-    @State
     var offset = 0.0
 
     func onIndicatorTouch(event: TouchEvent, itemIdx: Int64) {
-        let startX = this.startX
+        var itemIdex: Int64 = itemIdx
+        this.indicatorOffset = this.offset
         match(event.eventType) {
             case TouchType.Down =>
                 this.startX = event.touches[0].x
             case TouchType.Move =>
-                this.offset = event.touches[0].x - startX
+                this.offset = event.touches[0].x - this.startX
                 if ((this.offset >= 0.0 && itemIdx > 0) || (this.offset <= 0.0 && itemIdx < (this.titles.size - 1))) {
                     this.indicatorOffset = this.offset
                 } else {
@@ -132,22 +135,28 @@ public class SpringScrollTabsIndicator {
                     yOffset: 0.0
                 )
             case TouchType.Up =>
-                if (this.indicatorOffset >= this.model.getWidth() / 2.0 && itemIndex > 0) {
-                    itemIndex--
+                this.indicatorOffset = event.touches[0].x - this.startX
+                if (this.indicatorOffset > this.model.getWidth() / 4.0 && itemIdex > 0) {
+                    itemIdex--
+                    if(let Some(tabsController) <- this.model.getTabsController()) {
+                        tabsController.changeIndex(Int32(itemIdex))
+                    }
                 }
-                else if (this.indicatorOffset <= -this.model.getWidth() / 2.0 && itemIndex < this.titles.size - 1
+                else if (this.indicatorOffset < -this.model.getWidth() / 4.0 && itemIdex < this.titles.size - 1
                 ) {
-                    itemIndex++
+                    itemIdex++
+                    if(let Some(tabsController) <- this.model.getTabsController()) {
+                        tabsController.changeIndex(Int32(itemIdex))
+                    }
                 }
-                if(let Some(tabsController) <- this.model.getTabsController()) {
-                    tabsController.changeIndex(Int32(itemIndex))
-                }
-
-                this.itemIndex = itemIndex
-                this.offset = 0.0
-                this.indicatorOffset = this.offset
-
+                this.itemIndex = itemIdex
+                this.indicatorOffset = 0.0
+                Timer.once(Duration.millisecond * 750, { =>
+                    this.offset = 0.0
+                    this.indicatorOffset = this.offset
+                })
             case _=>()
+
         }
 
     }
