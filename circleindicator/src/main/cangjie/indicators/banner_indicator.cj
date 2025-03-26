@@ -82,6 +82,7 @@ public class BannerIndicator {
                 this.indicatorOffset = (this.startX - this.lastX) / this.model.getWidth()
             case TouchType.Up =>
                 this.lastX = (event.changedTouches[0].screenX)
+                this.indicatorOffset = (this.startX - this.lastX) / this.model.getWidth()
                 this.direction = 0
                 if (abs(this.lastX - this.startX) > this.model.getWidth() / 2.0) {
                     if (this.lastX - this.startX < 0.0) {

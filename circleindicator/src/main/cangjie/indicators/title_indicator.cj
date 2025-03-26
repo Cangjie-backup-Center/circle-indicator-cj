@@ -165,6 +165,7 @@ public class TitleIndicator {
                 this.movedDuringTouch = true
         	case _ =>
                 let currentX: Float64 = (event.changedTouches[0].x)
+                this.originalOffset = (currentX - this.startX) / this.model.getWidth()
                 this.nextIdx = currentIndex
 
                 if (this.model.getOnCenterItemClickListener().isSome()) {
