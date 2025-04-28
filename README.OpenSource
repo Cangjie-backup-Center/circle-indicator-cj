@@ -4,7 +4,7 @@
         "License": "Apache-2.0 License",
         "License File": " LICENSE ",
         "Version Number": "v2.1.6",
-        "Owner" : "xiafeng@huawei.com",
+        "Owner" : "",
         "Upstream URL": "https://github.com/ongakuer/CircleIndicator",
         "Description": "A lightweight indicator like in nexus 5 launcher"
     }
