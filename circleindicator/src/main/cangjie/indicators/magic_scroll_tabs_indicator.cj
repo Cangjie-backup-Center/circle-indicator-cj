@@ -312,14 +312,17 @@ public class  MagicScrollTabsIndicator {
               .vertical(false)
               .strokeWidth(this.model.getStrokeWidth())
               .color(this.comLineColor(this.index))
-              .width(if(this.model.getDividerWidthMode() == DividerWidthMode.MODE_MATCH_EDGE) {100.percent} else {
-                     if(this.model.getDividerWidthMode() == DividerWidthMode.MODE_WRAP_CONTENT) {
-                         80.percent
-                     }  else {
-                         this.model.getDividerWidth()
-                     }
+              .width(
+                if(this.model.getDividerWidthMode() == DividerWidthMode.MODE_MATCH_EDGE) {
+                    100.percent
+                } else {
+                 if(this.model.getDividerWidthMode() == DividerWidthMode.MODE_WRAP_CONTENT) {
+                     80.percent
+                 }  else {
+                     this.model.getDividerWidth().vp
+                 }
               }
-              )
+             )
               .offset(
                 x: 0.percent,    //可能有问题
                 y: (this.model.getYOffset() * 40.0).percent

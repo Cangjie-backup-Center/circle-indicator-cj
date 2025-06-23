@@ -5,7 +5,7 @@
 <p align="center">
 <img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.18-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v0.53.20-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-NA-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
@@ -219,9 +219,8 @@ class BannerSampleAutoPlay {
 
 在下述版本验证通过：
 
-    DevEco Studio (5.0.9.100) 
-    Cangjie Support Plugin 5.0.9.100
-    Cangjie Compiler: 0.53.18
+    DevEco Studio 5.0.13.200
+    Cangjie Support Plugin 5.0.13.200
 
     1. 仓颉 UI `Cangjie Support Plugin 5.0.3.906 `未支持 `Path()` 和 `Polygon` 组件，所以部分效果未支持；
     2. 三角指示器（triangulaiIndicator）、可滑动tab指示器水滴滑块（SpringScrollTabsIndicator）不支持；
