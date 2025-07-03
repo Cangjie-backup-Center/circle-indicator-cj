@@ -1,18 +1,18 @@
 <div align="center">
-<h1>circleIndicator4cj</h1>
+<h1>circle-indicator-cj</h1>
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v0.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v1.0.1-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
-<img alt="" src="https://img.shields.io/badge/cjc-v0.53.20-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/cjc-v1.0.0-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-NA-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/project-open-brightgreen" style="display: inline-block;" />
 </p>
 
 ## 介绍
 
-circleIndicator4cj 是一款 UI 组件库，为 Tabs/Swiper 容器提供了多种自定义风格的指示器。
+circle-indicator-cj 是一款 UI 组件库，为 Tabs/Swiper 容器提供了多种自定义风格的指示器。
 
 ## 效果展示：
 
@@ -65,6 +65,10 @@ titles指示器:
 
 <img src="./doc/assets/title.png"/>
 
+三角指示器:
+
+<img src="./doc/assets/img.png"/>
+
 ## 特性
 
 - 支持圆形指示器
@@ -79,24 +83,25 @@ titles指示器:
 - 支持可滑动 Tabs 指示器(水滴滑块)
 - 支持可滑动 Tabs 指示器(首列固定)
 - 支持 titles 指示器
+- 支持三角指示器
 
 ### 源码目录
 
 ```shell
-├─AppScope
-├─doc        # API文档和使用手册存放目录                   
-├─entry      # 示例代码文件夹                  
-├─circleIndicator    # circleIndicator 库文件夹                   
-│  └─src
-│      └─main
-│          ├─cangjie
-│          │  └─src                                     
-│          │      ├─indicator      # 指示器组件
-│          │      ├─model          # 指示器数据
-│          │      ├─utils          # 公共类
-│          └─resources
-├─hvigor  # 构建工具目录
-├─README.md  # circleIndicator4cj 介绍及使用说明   
+├─ AppScope
+├─ doc        # API文档和使用手册存放目录                   
+├─ entry      # 示例代码文件夹                  
+├─ circleIndicator    # circleIndicator 库文件夹                   
+│  └─ src
+│      └─ main
+│          ├─ cangjie
+│          │  └─ src                                     
+│          │      ├─ indicator      # 指示器组件
+│          │      ├─ model          # 指示器数据
+│          │      └─ utils          # 公共类
+│          └─ resources
+├─ hvigor  # 构建工具目录
+└─ README.md  # circleIndicator4cj 介绍及使用说明   
 ```
 ## 接口说明
 
@@ -219,11 +224,8 @@ class BannerSampleAutoPlay {
 
 在下述版本验证通过：
 
-    DevEco Studio 5.0.13.200
-    Cangjie Support Plugin 5.0.13.200
-
-    1. 仓颉 UI `Cangjie Support Plugin 5.0.3.906 `未支持 `Path()` 和 `Polygon` 组件，所以部分效果未支持；
-    2. 三角指示器（triangulaiIndicator）、可滑动tab指示器水滴滑块（SpringScrollTabsIndicator）不支持；
+    DevEco Studio 5.1.0.828SP1
+    Cangjie Support Plugin 5.1.0.828
 
 ## 开源协议
 

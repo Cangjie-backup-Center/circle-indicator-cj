@@ -66,7 +66,7 @@ public class BadgeFixTabsModel {
         this.tabsController = tabsController
         try {
             let displayClass: Display = getDefaultDisplaySync()
-            this.width = px2vp(Length(Float64(Float32(displayClass.width) /* / displayClass.densityPixels)*/ ), unitType: LengthType.px)).getOrThrow().value
+            this.width = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
         } catch (exception: Exception) {
             Hilog.error(0, "circleIndicator4cj",
                 "Failed to obtain the default display object. Code: ${exception.toString()}")
@@ -139,8 +139,8 @@ public class BadgeFixTabsModel {
 
     public func getBadgeTextsWH(): (Array<Float64>, Array<Float64>) {
         let size: Int64 = this.getBadgeTexts().size
-        var resultW: Array<Float64> = Array<Float64>(size, item: 0.0)
-        var resultH: Array<Float64> = Array<Float64>(size, item: 0.0)
+        var resultW: Array<Float64> = Array<Float64>(size, repeat: 0.0)
+        var resultH: Array<Float64> = Array<Float64>(size, repeat: 0.0)
         for(i in 0..size) {
             let context: MeasureOptions = MeasureOptions(textContent: this.getBadgeTexts()[i])
             var textSize: MeasureSize = Measure.MeasureTextSize(context)

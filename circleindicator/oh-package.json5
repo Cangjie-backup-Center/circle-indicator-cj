@@ -1,9 +1,10 @@
 {
-  "name": "circleindicator",
+  "name": "@cangjie-tpc/circleindicator",
   "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "description": "circle-indicator-cj 是一款 UI 组件库，为 Tabs/Swiper 容器提供了多种自定义风格的指示器。",
   "main": "",
-  "author": "",
+  "author": "cangjie-tpc",
+  "types": "./Index.d.ets",
   "license": "Apache-2.0",
   "dependencies": {
   }

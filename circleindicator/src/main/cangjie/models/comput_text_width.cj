@@ -99,7 +99,7 @@ public class TextModel {
 
     public func onScrollEnd() {
         this.textWidth = this.scroller.currentOffset().xOffset
-        this.textWidthList.append(this.textWidth + this.extra)
+        this.textWidthList.add(this.textWidth + this.extra)
         if (this.index < this.textList.size - 1) {
             this.index++
             this.setText(this.textList[this.index])

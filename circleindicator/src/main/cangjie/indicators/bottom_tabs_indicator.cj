@@ -33,7 +33,7 @@ public class BottomTabsIndicator {
                 iconSize: this.model.getUnselectedIconSize(),
                 isCenterView: false
             )
-            this.tabs.append(temp)
+            this.tabs.add(temp)
         }
         if (this.model.getCenterImage().isSome()) {
             let arr: TabInfo = TabInfo(
@@ -43,7 +43,7 @@ public class BottomTabsIndicator {
                 iconSize: this.model.getUnselectedIconSize(),
                 src: this.model.getCenterImage()
             )
-            this.tabs.insert(Int64(floor(Float64(this.tabs.size) / 2.0)), arr)
+            this.tabs.add(arr, at: Int64(floor(Float64(this.tabs.size) / 2.0)))
         }
     }
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int64) {

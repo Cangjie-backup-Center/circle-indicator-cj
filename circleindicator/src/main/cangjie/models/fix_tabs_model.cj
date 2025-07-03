@@ -42,7 +42,7 @@ public class FixTabsModel {
     @Publish
     private var bgImageText: String = DEFAULT_BG_IMAGE_TEXT
     @Publish
-    private var bgImage: ?CJResource = Option<CJResource>.None
+    private var bgImage: ?AppResource = Option<AppResource>.None
     @Publish
     private var clickCallback: (index: Int64) -> Unit = {index: Int64 =>}
     @Publish
@@ -211,12 +211,12 @@ public class FixTabsModel {
         return bgColor
     }
 
-    public func setCursorImage(url: CJResource): FixTabsModel {
+    public func setCursorImage(url: AppResource): FixTabsModel {
         this.bgImage = url
         return this
     }
 
-    public func getCursorImage(): ?CJResource {
+    public func getCursorImage(): ?AppResource {
         return bgImage
     }
 
