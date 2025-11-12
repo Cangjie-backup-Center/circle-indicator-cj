@@ -53,6 +53,7 @@ public class SpringScrollTabsIndicator {
     }
 
     func computeWidth(itemIdx: Int64, onOffset!: Bool = false) {
+        Hilog.error(0,"","1---${onOffset}")
         var width = 0.0
         width = this.model.getHeight()
         if (this.indicatorOffset > 0.0 && itemIdx > 0) {

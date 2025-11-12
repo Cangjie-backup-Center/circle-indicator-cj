@@ -90,14 +90,14 @@ public class TextModel {
         return this.scroller
     }
 
-    public func scrollToEnd() {
+    public func scrollToEnd(): Unit {
         if (!this.computeEnd && this.textList.size != 0) {
             this.scroller.scrollEdge(Edge.End)
             this.computeEnd = true
         }
     }
 
-    public func onScrollEnd() {
+    public func onScrollEnd(): Unit {
         this.textWidth = this.scroller.currentOffset().xOffset
         this.textWidthList.add(this.textWidth + this.extra)
         if (this.index < this.textList.size - 1) {

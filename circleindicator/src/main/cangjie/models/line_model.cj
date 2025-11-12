@@ -96,11 +96,11 @@ public class LineModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int32): Unit {
         this.onPageTouch(event, currentIndex)
     }
 

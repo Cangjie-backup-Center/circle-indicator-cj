@@ -132,7 +132,7 @@ public class MeasurableTextModel {
         return this
     }
 
-    public func getCenterOffset() {
+    public func getCenterOffset(): Float64 {
         return this.centerOffset
     }
 

@@ -39,7 +39,7 @@ public class TriangularModel {
     private var changeListener: ?(index: Int64) -> Unit = None
 
     public func setController(controller: ?TabsController): TriangularModel {
-        this.tabsController = tabsController
+        this.tabsController = controller
         try {
             let displayClass: Display = getDefaultDisplaySync()
             this.width = px2vp(LengthType.px(Float64(displayClass.width))).getOrThrow().value
@@ -82,11 +82,11 @@ public class TriangularModel {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 

@@ -151,6 +151,7 @@ public class TitleIndicator {
     }
 
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int64, fromIndicator!: Bool = false) {
+        Hilog.error(0,"","1---${fromIndicator}")
         match (event.eventType) {
         	case TouchType.Down =>
                 this.startX = (event.changedTouches[0].x)

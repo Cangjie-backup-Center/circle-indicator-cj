@@ -67,6 +67,7 @@ public class BannerIndicator {
     }
 
     func onIndicatorTouch(event: TouchEvent, currentIndex: Int32) {
+        Hilog.error(0,"","1---${currentIndex}")
         this.fadeTimeoutId.cancel()
         this.playIntervalId.cancel()
         this.flingTimeoutId.cancel()

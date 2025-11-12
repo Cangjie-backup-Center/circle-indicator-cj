@@ -83,7 +83,7 @@ public class ScrollTabsModel  {
     // 事件回调
     private var changeListener: ?(index: Int64) -> Unit = None
 
-    public func setController(controller: ?TabsController): ScrollTabsModel {
+    public func setController(tabsController: ?TabsController): ScrollTabsModel {
         this.tabsController = tabsController
         try {
             let displayClass: Display = getDefaultDisplaySync()
@@ -127,11 +127,11 @@ public class ScrollTabsModel  {
         return this.tabsController
     }
 
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit) {
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit {
         this.onPageTouch = onPageTouch
     }
 
-    public func notifyTouch(event: TouchEvent, currentIndex: Int64) {
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64): Unit {
         this.onPageTouch(event, currentIndex)
     }
 

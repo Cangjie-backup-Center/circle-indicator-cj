@@ -364,6 +364,8 @@ public class  MagicScrollTabsIndicator {
       this.index = idx
       this.model.setClickChange(false)
       this.model.getClickListener()(this.index)
+      Hilog.error(0,"","1-data-----${data}")
+      Hilog.error(0,"","1-fixed-----${fixed}")
     })
   }
 
