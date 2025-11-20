@@ -75,7 +75,7 @@ public class BannerModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 BannerModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： BannerModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -351,7 +351,7 @@ public class CircleModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 CircleModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： CircleModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -359,7 +359,7 @@ public class CircleModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -520,7 +520,8 @@ public class CircleIndicator {
     @State
     var model: CircleModel //指示器数据配置类
 
-    @Link 游标索引指示器选中项索引
+    @Link 
+    var itemIndex: Int64  //游标索引
 
     @Link
     var count: Int64  //指示器数量
@@ -679,7 +680,7 @@ public class LineModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 LineModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： LineModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -695,14 +696,14 @@ public class LineModel {
      * 参数 callback -  也每年切换监听事件
      * 返回值 LineModel - 指示器数据配置类
      */
-    public func setChangeListener(callback: (index: Int64) -> Unit): LineModel
+    public func setChangeListener(callback: (index: Int32) -> Unit): LineModel
 
     /*
      * 获取页面切换监听事件
      * 
      * 返回值 Unit
      */
-    public func getChangeListener(): ?(index: Int64) -> Unit
+    public func getChangeListener(): ?(index: Int32) -> Unit
 
     /*
      * 设置指示器选中项颜色
@@ -942,7 +943,7 @@ public class IconModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 IconModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： IconModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -950,7 +951,7 @@ public class IconModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -1173,7 +1174,7 @@ public class BottomTabsModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 BottomTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： BottomTabsModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -1181,7 +1182,7 @@ public class BottomTabsModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -1219,13 +1220,13 @@ public class BottomTabsModel {
      * 参数 height - 图片高
      * 返回值  BottomTabsModel - 指示器数据配置类
      */
-    public func setCenterImage(url: CJResource, width: Float64, height: Float64): BottomTabsModel
+    public func setCenterImage(url: AppResource, width: Float64, height: Float64): BottomTabsModel
     /*
      * 获取中心图片
      *  
      * 返回值 ?CJResource  - 中心图片
      */
-    public func getCenterImage(): ?CJResource 
+    public func getCenterImage(): ?AppResource 
     /*
      * 获取中心视图宽
      *  
@@ -1545,7 +1546,7 @@ public class FixTabsModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 BannerModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： BannerModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -1553,7 +1554,7 @@ public class FixTabsModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -1915,7 +1916,7 @@ public class CapsuleFixTabsModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 CapsuleFixTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： CapsuleFixTabsModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -1923,7 +1924,7 @@ public class CapsuleFixTabsModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -2091,7 +2092,8 @@ public class CapsuleFixTabsModel {
 public class CapsuleFixTabsIndicator {
     @State
     var model: CapsuleFixTabsModel  //指示器数据配置
-
+    
+    @Link
     var itemIndex: Int64   //游标索引
 
     @State
@@ -2233,7 +2235,7 @@ public class BadgeFixTabsModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 BadgeFixTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： BadgeFixTabsModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -2241,7 +2243,7 @@ public class BadgeFixTabsModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -2749,7 +2751,7 @@ public class ScrollTabsModel  {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 ScrollTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： ScrollTabsModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -2757,7 +2759,7 @@ public class ScrollTabsModel  {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -3129,7 +3131,7 @@ public class SpringScrollTabsModel{
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 SpringScrollTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： SpringScrollTabsModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -3137,7 +3139,7 @@ public class SpringScrollTabsModel{
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -3810,7 +3812,7 @@ public class MagicScrollTabsModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 MagicScrollTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： MagicScrollTabsModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Int64
 
     /*
      * 触摸事件拦截
@@ -3818,7 +3820,7 @@ public class MagicScrollTabsModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -4086,7 +4088,7 @@ public class TitleModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 TitleModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： TitleModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -4094,7 +4096,7 @@ public class TitleModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -4422,7 +4424,7 @@ public class TriangularModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 TriangularModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int32) -> Unit)： TriangularModel
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
@@ -4430,7 +4432,7 @@ public class TriangularModel {
      * 参数 event -  触摸事件拦截事件
      * 参数 currentIndex -  当前页面索引
      */
-    public func notifyTouch(event: TouchEvent, currentIndex: Int32)
+    public func notifyTouch(event: TouchEvent, currentIndex: Int64)
 
     /*
      * 设置页面切换监听事件
@@ -4482,8 +4484,8 @@ public class TriangularModel {
 ```
 @Component
 public class TriangularIndicator {
-    @State var 
-    model: TriangularModel // 指示器数据配置类
+    @State 
+    var model: TriangularModel // 指示器数据配置类
     @Link 
     var itemIndex: Int64   // 游标索引
     @State 
