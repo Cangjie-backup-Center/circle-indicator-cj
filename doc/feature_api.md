@@ -4181,16 +4181,16 @@ public class TitleModel {
     /*
      * 设置游标样式
      * 
-     * 参数 indicatorStyle -  游标样式
+     * 参数 TitleIndicatorStyle -  游标样式
      * 返回值 TitleModel - 指示器数据配置类
      */
-    public func setFooterIndicatorStyle(indicatorStyle: IndicatorStyle): TitleModel
+    public func setFooterIndicatorStyle(TitleIndicatorStyle: TitleIndicatorStyle): TitleModel
     /*
      * 获取游标样式
      *  
-     * 返回值 IndicatorStyle - 游标样式
+     * 返回值 TitleIndicatorStyle - 游标样式
      */	 
-    public func getFooterIndicatorStyle(): IndicatorStyle
+    public func getFooterTitleIndicatorStyle(): TitleIndicatorStyle
     /*
      * 设置指示器线条位置
      * 
@@ -4261,7 +4261,7 @@ public class TitleModel {
 }
 
 // 指示器样式
-public enum IndicatorStyle {
+public enum TitleIndicatorStyle {
     | NONE           // 无
     | TRIANGLE       // 三角形 （暂不支持）
     | UNDERLINE      // 线条
@@ -4339,7 +4339,7 @@ public class TitlesSampleStyled {
       .setBackgroundColor(Color(0x18FF0000))
       .setFooterColor(Color(0xFFAA2222))
       .setFooterIndicatorHeight(3.0)
-      .setFooterIndicatorStyle(IndicatorStyle.UNDERLINE)
+      .setFooterIndicatorStyle(TitleIndicatorStyle.UNDERLINE)
       .setSelectedColor(Color(0xFF000000))
       .setFooterLineHeight(1.0)
   }
