@@ -701,9 +701,9 @@ public class LineModel {
     /*
      * 获取页面切换监听事件
      * 
-     * 返回值 Unit
+     * 返回值 (index: Int32) -> Unit
      */
-    public func getChangeListener(): ?(index: Int32) -> Unit
+    public func getChangeListener(): (index: Int32) -> Unit
 
     /*
      * 设置指示器选中项颜色
@@ -1002,9 +1002,9 @@ public class IconModel {
 @Observed
 public class IconItem {
     @Publish
-    public var normal: ?CJResource   //未选中图标
+    public var normal: ?AppResource   //未选中图标
     @Publish
-    public var selected: ?CJResource  //选中图标
+    public var selected: ?AppResource  //选中图标
     @Publish
     public var index: Int64  //索引
 }
@@ -1112,7 +1112,7 @@ public class BottomTabsModel {
      * 设置控制器
      * 
      * 参数 tabsController - 控制器
-     * 返回值 CircleModel - 指示器数据配置类
+     * 
      */
     public init(tabsController: ?TabsController)
 
@@ -1224,7 +1224,7 @@ public class BottomTabsModel {
     /*
      * 获取中心图片
      *  
-     * 返回值 ?CJResource  - 中心图片
+     * 返回值 ?AppResource  - 中心图片
      */
     public func getCenterImage(): ?AppResource 
     /*
@@ -1359,7 +1359,7 @@ public class TabIcon {
      * 参数 selectIcon - 选中项图标
      * 参数 normalIcon - 未选中项图标
      */
-    public init(text!: String, selectIcon!: CJResource, normalIcon!: CJResource)
+    public init(text!: String, selectIcon!: AppResource, normalIcon!: AppResource)
 }
 
 ```
@@ -1707,13 +1707,13 @@ public class FixTabsModel {
      * 参数 url - 游标图片
      * 返回值 FixTabsModel - 指示器数据配置类 
      */
-    public func setCursorImage(url: CJResource): FixTabsModel
+    public func setCursorImage(url: AppResource): FixTabsModel
     /*
      * 获取游标图片
      *  
-     * 返回值 CJResource - 游标图片
+     * 返回值 AppResource - 游标图片
      */	 
-    public func getCursorImage(): ?CJResource
+    public func getCursorImage(): ?AppResource
     /*
      * 设置游标圆角大小
      * 
@@ -2549,7 +2549,7 @@ public class BadgeFixTabsIndicator {
     @State var titles: Array<String>   //指示器内容数组
  
     @Link
-    var itemIndex: Int64 = -1    //游标索引
+    var itemIndex: Int64  //游标索引
 }
 ```
 ### 8.3 示例
@@ -2688,10 +2688,10 @@ public class ScrollTabsModel  {
     /*
      * 设置控制器
      * 
-     * 参数 controller - 控制器
+     * 参数 tabsController - 控制器
      * 返回值 ScrollTabsModel - 指示器数据配置类
      */
-    public func setController(controller: ?TabsController): ScrollTabsModel
+    public func setController(tabsController: ?TabsController): ScrollTabsModel
 
     /*
      * 设置指示器的高度，单位 vp
@@ -3812,7 +3812,7 @@ public class MagicScrollTabsModel {
      * 参数 onPageTouch - 页面触摸监听事件 
      * 返回值 MagicScrollTabsModel - 指示器数据配置类
      */
-    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Int64
+    public func setOnPageTouchListener(onPageTouch: (event: TouchEvent, currentIndex: Int64) -> Unit): Unit
 
     /*
      * 触摸事件拦截
