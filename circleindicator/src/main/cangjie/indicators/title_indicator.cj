@@ -283,9 +283,7 @@ public class TitleIndicator {
                     .translate( x: this.horizontalVpOffsets[idx] )
                 })
             }
-//            .onTouch({event: TouchEvent =>
-//                this.onIndicatorTouch(event, this.originalIndex, fromIndicator: true)
-//            })
+
             .margin( top: this.model.getTopPadding(), bottom: this.model.getFooterIndicatorPadding() )
             .width(100.percent)
 

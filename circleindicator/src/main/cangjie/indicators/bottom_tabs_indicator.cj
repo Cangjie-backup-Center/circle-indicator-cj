@@ -129,7 +129,6 @@ public class BottomTabsIndicator {
             if (centerIndex == previousPage) {
                 previousPage = nextPage + 1
             } else {
-            //          previousPage = nextPage + 1
             }
         }
         let distance = 1.0 - Float64.parse((offset - floor(offset)).format(".2"))
